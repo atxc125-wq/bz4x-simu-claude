@@ -159,7 +159,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.27<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.28<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
             <span style="color:var(--muted); font-size:10px;">更新: 2026-09-05</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
@@ -3240,7 +3240,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.27', PAD, y + 22);
+    ctx.fillText('v2.5.28', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3495,6 +3495,13 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.28</span><span class="cl-date">2026-12-19</span>
+        <ul class="cl-items">
+          <li>【充電器データベースを更新（7か月ぶり）】基本+トヨタ 843→892件（TEEMO新規店舗を中心に追加、海老名SA下り 90→350kW・賤ヶ岳SA下り 40→150kWなどSA/PAの出力更新を反映）、V2（Places API・90kW以上）233→225件</li>
+          <li>【V2データの取りこぼしを修正】Places APIの検索結果は毎回揺れるため、作り直すと前回あった国内の充電器が数十件消えていた。前回データにあって今回ヒットしなかった地点を引き継ぐように変更し、今回の更新分にも適用（61件を復元）。あわせて米国オレゴン州などの国外地点（39件）を除外するフィルタを追加</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.27</span><span class="cl-date">2026-11-30</span>
         <ul class="cl-items">

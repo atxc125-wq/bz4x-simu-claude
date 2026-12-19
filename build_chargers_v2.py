@@ -99,6 +99,22 @@ def load_v1_data():
         log.error(f"V1データの読み込みエラー: {e}")
         return []
 
+def is_in_japan(lat, lng):
+    """日本国外の結果（Places APIが海外の同名地点を返すことがある）を除外するための簡易判定"""
+    return lat is not None and lng is not None and 24 < lat < 46 and 122 < lng < 146
+
+def load_previous_v2():
+    """前回のV2データを読み込む（検索結果は毎回揺れるため、今回ヒットしなかった既存地点を保持する）"""
+    if not os.path.exists("chargers_v2_data.js"):
+        return []
+    try:
+        with open("chargers_v2_data.js", "r", encoding="utf-8") as f:
+            content = f.read()
+        return json.loads(content[content.index("["):content.rindex("]") + 1])
+    except Exception as e:
+        log.error(f"前回V2データの読み込みエラー: {e}")
+        return []
+
 def fetch_high_power_chargers(query):
     log.info(f"検索開始: {query}")
     high_power_chargers = []
@@ -127,6 +143,11 @@ def fetch_high_power_chargers(query):
                 kw = conn.get("maxChargeRateKw", 0)
                 if kw > max_kw:
                     max_kw = kw
+
+            loc = place.get("location", {})
+            if max_kw >= 90 and not is_in_japan(loc.get("latitude"), loc.get("longitude")):
+                log.info(f"日本国外のため破棄: {place.get('displayName', {}).get('text', 'Unknown')}")
+                continue
 
             if max_kw >= 90:
                 name = place.get("displayName", {}).get("text", "Unknown")
@@ -186,6 +207,20 @@ def main():
             if not is_duplicate:
                 all_high_power_chargers.append(c)
                 log.info(f"新規追加: {c['name']}")
+
+    # 前回V2にあって今回の検索でヒットしなかった地点を引き継ぐ
+    # （Places APIのテキスト検索は上位20件しか返さず結果が揺れるため、作り直すと実在の充電器が消える）
+    carried = 0
+    for c in load_previous_v2():
+        if not is_in_japan(c.get("lat"), c.get("lng")):
+            continue
+        if any(haversine_km(c["lat"], c["lng"], v.get("lat", 0), v.get("lng", 0)) < 0.15 for v in v1_chargers):
+            continue
+        if any(haversine_km(c["lat"], c["lng"], e["lat"], e["lng"]) < 0.15 for e in all_high_power_chargers):
+            continue
+        all_high_power_chargers.append(c)
+        carried += 1
+    log.info(f"前回V2から {carried} 件を引き継ぎました。")
 
     log.info(f"最終的に {len(all_high_power_chargers)} 件の新規充電器をV2として保存します。")
 
