@@ -1354,11 +1354,12 @@ const CHARGER_DATA = [
     "address": "宮城県黒川郡大和町鶴巣北目大崎字勝負沢３４－１",
     "type": "sa_pa",
     "powers": [
+      90,
       50
     ],
     "lat": 38.408978,
     "lng": 140.9143574,
-    "powerKw": 50,
+    "powerKw": 90,
     "direction": "down"
   },
   {
@@ -1587,11 +1588,12 @@ const CHARGER_DATA = [
     "address": "茨城県笠間市上加賀田１９１６",
     "type": "sa_pa",
     "powers": [
+      50,
       40
     ],
     "lat": 36.3440909,
     "lng": 140.2550488,
-    "powerKw": 40
+    "powerKw": 50
   },
   {
     "name": "常磐自動車道　友部ＳＡ下り",
@@ -2248,11 +2250,12 @@ const CHARGER_DATA = [
     "address": "新潟県柏崎市大字鯨波字若宮甲１７７",
     "type": "sa_pa",
     "powers": [
+      90,
       40
     ],
     "lat": 37.3470399,
     "lng": 138.4984601,
-    "powerKw": 40,
+    "powerKw": 90,
     "direction": "up"
   },
   {
@@ -2304,7 +2307,7 @@ const CHARGER_DATA = [
     "direction": "up"
   },
   {
-    "name": "磐越自動車道　阿賀野川ＳＡ下り",
+    "name": "磐越自動車道　阿賀野川ＳＡ　下り",
     "address": "新潟県東蒲原郡阿賀町熊渡２０３５－２３",
     "type": "sa_pa",
     "powers": [
@@ -2546,11 +2549,12 @@ const CHARGER_DATA = [
     "address": "長野県千曲市大字八幡字柳田７３４０",
     "type": "sa_pa",
     "powers": [
+      50,
       40
     ],
     "lat": 36.4971739,
     "lng": 138.0972018,
-    "powerKw": 40,
+    "powerKw": 50,
     "direction": "down"
   },
   {
@@ -2631,11 +2635,12 @@ const CHARGER_DATA = [
     "address": "岐阜県美濃加茂市蜂屋町上蜂屋２５６４",
     "type": "sa_pa",
     "powers": [
+      90,
       40
     ],
     "lat": 35.4728225,
     "lng": 137.0247312,
-    "powerKw": 40
+    "powerKw": 90
   },
   {
     "name": "東海北陸自動車道　瓢ヶ岳ＰＡ下り",
@@ -2969,11 +2974,12 @@ const CHARGER_DATA = [
     "address": "愛知県豊田市矢並町法沢",
     "type": "sa_pa",
     "powers": [
+      90,
       40
     ],
     "lat": 35.0954866,
     "lng": 137.2225312,
-    "powerKw": 40
+    "powerKw": 90
   },
   {
     "name": "東名高速道路　豊田上郷ＳＡ下り",
@@ -3337,11 +3343,12 @@ const CHARGER_DATA = [
     "address": "兵庫県明石市大久保町松陰１１２６－５０",
     "type": "emp",
     "powers": [
+      90,
       40
     ],
     "lat": 34.7042886,
     "lng": 134.9586615,
-    "powerKw": 40,
+    "powerKw": 90,
     "direction": "down"
   },
   {
@@ -4578,11 +4585,12 @@ const CHARGER_DATA = [
     "address": "福島県耶麻郡磐梯町大字更科字角間２４９８－５",
     "type": "sa_pa",
     "powers": [
+      90,
       50
     ],
     "lat": 37.53621589999999,
     "lng": 140.03392,
-    "powerKw": 50,
+    "powerKw": 90,
     "direction": "up"
   },
   {
@@ -4838,13 +4846,15 @@ const CHARGER_DATA = [
     "address": "神奈川県海老名市大谷南５－１－１",
     "type": "sa_pa",
     "powers": [
+      350,
+      150,
       90,
       50,
       40
     ],
     "lat": 35.4320762,
     "lng": 139.3986583,
-    "powerKw": 90,
+    "powerKw": 350,
     "direction": "down"
   },
   {
@@ -5147,11 +5157,12 @@ const CHARGER_DATA = [
     "address": "長野県千曲市大字八幡字柳田７３４０",
     "type": "sa_pa",
     "powers": [
+      50,
       40
     ],
     "lat": 36.4971739,
     "lng": 138.0972018,
-    "powerKw": 40,
+    "powerKw": 50,
     "direction": "up"
   },
   {
@@ -5171,11 +5182,12 @@ const CHARGER_DATA = [
     "address": "長野県下伊那郡阿智村大字駒場１７２番地",
     "type": "sa_pa",
     "powers": [
+      90,
       50
     ],
     "lat": 35.4488645,
     "lng": 137.7463987,
-    "powerKw": 50,
+    "powerKw": 90,
     "direction": "down"
   },
   {
@@ -5433,11 +5445,13 @@ const CHARGER_DATA = [
     "address": "滋賀県長浜市余呉町坂口２６７－１",
     "type": "sa_pa",
     "powers": [
+      150,
+      90,
       40
     ],
     "lat": 35.5205814,
     "lng": 136.2167904,
-    "powerKw": 40,
+    "powerKw": 150,
     "direction": "down"
   },
   {
@@ -6318,18 +6332,6 @@ const CHARGER_DATA = [
     "direction": "down"
   },
   {
-    "name": "古川SA（下り）",
-    "address": "宮城県大崎市古川 東北自動車道",
-    "type": "sa_pa",
-    "powers": [
-      90
-    ],
-    "lat": 38.484,
-    "lng": 140.968,
-    "powerKw": 90,
-    "direction": "down"
-  },
-  {
     "name": "津軽SA（下り）",
     "address": "青森県つがる市 東北自動車道",
     "type": "sa_pa",
@@ -6402,11 +6404,12 @@ const CHARGER_DATA = [
     "address": "",
     "type": "sa_pa",
     "powers": [
+      90,
       50
     ],
     "lat": 38.637056,
     "lng": 140.962386,
-    "powerKw": 50
+    "powerKw": 90
   },
   {
     "name": "東北自動車道　古川ＳＡ上り",
@@ -6424,11 +6427,12 @@ const CHARGER_DATA = [
     "address": "",
     "type": "sa_pa",
     "powers": [
+      90,
       50
     ],
     "lat": 38.408978,
     "lng": 140.914357,
-    "powerKw": 50
+    "powerKw": 90
   },
   {
     "name": "東北自動車道　菅生ＰＡ上り",
@@ -6724,20 +6728,20 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ＡＧＨトヨタ札幌　アンビシャス月寒 (150kW)",
+    "name": "AGHトヨタ札幌　アンビシャス月寒 (150kW)",
     "address": "北海道札幌市豊平区月寒１条１４丁目１－１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
       150
     ],
-    "lat": 43.0213949,
-    "lng": 141.4047542,
+    "lat": 43.0210827,
+    "lng": 141.4043144,
     "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ＡＧＨトヨタ札幌　アンビシャス千歳　No.1 (100kW)",
+    "name": "AGHトヨタ札幌　アンビシャス千歳　No.1 (100kW)",
     "address": "北海道千歳市上長都９６３－２",
     "type": "teemo",
     "network": "teemo",
@@ -6802,15 +6806,15 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "岩手トヨペット　レクサス盛岡 (150kW)",
-    "address": "岩手県盛岡市東仙北2丁目15番25号",
+    "name": "岩手トヨペット　レクサス盛岡　第2駐車場 (150kW)",
+    "address": "岩手県盛岡市南仙北3丁目1-27",
     "type": "teemo",
     "network": "teemo",
     "powers": [
       150
     ],
-    "lat": 39.6755222,
-    "lng": 141.1560476,
+    "lat": 39.6748797,
+    "lng": 141.1557734,
     "powerKw": 150,
     "direction": "none"
   },
@@ -6828,29 +6832,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ仙台　日の出店　No.1 (180kW)",
+    "name": "ネッツトヨタ仙台　日の出店　No.1 (150kW)",
     "address": "宮城県仙台市宮城野区日の出町２丁目１‐１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 38.2689818,
     "lng": 140.9307422,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ仙台　泉バイパス店　No.1 (180kW)",
+    "name": "ネッツトヨタ仙台　泉バイパス店　No.1 (150kW)",
     "address": "宮城県仙台市泉区市名坂字寺下３４－１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 38.3236491,
     "lng": 140.8949235,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -6939,8 +6943,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 37.36104660000001,
-    "lng": 140.3670359,
+    "lat": 37.3607371,
+    "lng": 140.3673288,
     "powerKw": 150,
     "direction": "none"
   },
@@ -6952,8 +6956,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 37.0469683,
-    "lng": 140.8718445,
+    "lat": 37.0469726,
+    "lng": 140.8718404,
     "powerKw": 150,
     "direction": "none"
   },
@@ -7010,16 +7014,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ福島　福島丸子店　No.1 (180kW)",
+    "name": "ネッツトヨタ福島　福島丸子店　No.1 (150kW)",
     "address": "福島県福島市丸子字中ノ町12",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 37.7884373,
     "lng": 140.486983,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -7114,16 +7118,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ水戸　内原バイパス店　No.1 (180kW)",
+    "name": "ネッツトヨタ水戸　内原バイパス店　No.1 (90kW)",
     "address": "茨城県水戸市内原１－１５１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 36.3734365,
     "lng": 140.352178,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -7166,16 +7170,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "栃木トヨタ　足利店　No.1 (120kW)",
+    "name": "栃木トヨタ　足利店　No.1 (90kW)",
     "address": "栃木県足利市山川町７５９－１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 36.3272809,
     "lng": 139.4779837,
-    "powerKw": 120,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -7530,29 +7534,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタモビリティ東京　本社　No.1 (180kW)",
+    "name": "トヨタモビリティ東京　本社　No.1 (90kW)",
     "address": "東京都港区芝浦４丁目８−３ トヨタ芝浦ビル",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.6392732,
     "lng": 139.7455506,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "トヨタモビリティ東京　虎ノ門店　No.1 (180kW)",
+    "name": "トヨタモビリティ東京　虎ノ門店　No.1 (90kW)",
     "address": "東京都港区虎ノ門１丁目２番１３号",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.6691126,
     "lng": 139.7479787,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -7719,8 +7723,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 35.7370302,
-    "lng": 139.3285198,
+    "lat": 35.7371807,
+    "lng": 139.3276815,
     "powerKw": 150,
     "direction": "none"
   },
@@ -7855,7 +7859,7 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ウエインズトヨタ神奈川　１２９橋本店　No.1 (100kW)",
+    "name": "ウエインズトヨタ神奈川　129橋本店　No.1 (100kW)",
     "address": "神奈川県相模原市中央区南橋本４－２－５",
     "type": "teemo",
     "network": "teemo",
@@ -7972,7 +7976,7 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "石川トヨペットカローラ　野々市本店　No.1 (100kW)",
+    "name": "トヨタモビリティ石川　野々市店　No.1 (100kW)",
     "address": "石川県野々市市堀内４丁目 ８７番地",
     "type": "teemo",
     "network": "teemo",
@@ -8037,16 +8041,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ山梨　甲斐アルプス店　No.1 (180kW)",
+    "name": "トヨタカローラ山梨　甲斐アルプス店　No.1 (150kW)",
     "address": "山梨県甲斐市下今井１０５５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 35.6817048,
     "lng": 138.486544,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -8317,14 +8321,14 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 35.0865465,
-    "lng": 136.9477364,
+    "lat": 35.086518,
+    "lng": 136.9478088,
     "powerKw": 150,
     "direction": "none"
   },
   {
     "name": "愛知トヨタWEST　高辻店 (150kW)",
-    "address": "愛知県名古屋市昭和区高辻町５－７",
+    "address": "愛知県名古屋市昭和区高辻町６－８",
     "type": "teemo",
     "network": "teemo",
     "powers": [
@@ -8356,8 +8360,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 35.1361223,
-    "lng": 136.7807853,
+    "lat": 35.136,
+    "lng": 136.78082,
     "powerKw": 150,
     "direction": "none"
   },
@@ -8401,16 +8405,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ愛知　野並店　No.1 (180kW)",
+    "name": "トヨタカローラ愛知　野並店　No.1 (90kW)",
     "address": "愛知県名古屋市天白区野並二丁目２４番地",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.1036814,
     "lng": 136.9531557,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -8785,8 +8789,8 @@ const CHARGER_DATA = [
     "powers": [
       100
     ],
-    "lat": 34.6435782,
-    "lng": 135.6023054,
+    "lat": 34.6435546,
+    "lng": 135.6023055,
     "powerKw": 100,
     "direction": "none"
   },
@@ -8986,7 +8990,7 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "神戸トヨペット　ＴＨＥＧＡＲＡＧＥ川西 (150kW)",
+    "name": "神戸トヨペット　THEGARAGE川西 (150kW)",
     "address": "兵庫県川西市多田桜木２丁目２－８",
     "type": "teemo",
     "network": "teemo",
@@ -9025,29 +9029,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ神戸　三田店　No.1 (180kW)",
+    "name": "トヨタカローラ神戸　三田店　No.1 (150kW)",
     "address": "兵庫県三田市福島３丁目１番地",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 34.9095782,
     "lng": 135.210262,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ神戸　ネッツテラス尼崎　No.1 (180kW)",
+    "name": "ネッツトヨタ神戸　ネッツテラス尼崎　No.1 (90kW)",
     "address": "兵庫県尼崎市名神町１丁目１８－２５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 34.7428567,
     "lng": 135.4150006,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -9136,8 +9140,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 35.4929438,
-    "lng": 134.2225642,
+    "lat": 35.4929411,
+    "lng": 134.2220068,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9188,8 +9192,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 35.3678298,
-    "lng": 132.7664886,
+    "lat": 35.36809100000001,
+    "lng": 132.766937,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9266,8 +9270,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 34.5694578,
-    "lng": 133.7411511,
+    "lat": 34.5694368,
+    "lng": 133.7409459,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9370,8 +9374,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 34.0701312,
-    "lng": 131.7857738,
+    "lat": 34.0706259,
+    "lng": 131.7858956,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9467,29 +9471,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ愛媛　中央通店　No.1 (180kW)",
+    "name": "トヨタカローラ愛媛　中央通店　No.1 (150kW)",
     "address": "愛媛県松山市中央１丁目１６−５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.854963,
     "lng": 132.7501074,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ愛媛　だんだんＰＡＲＫ　No.1 (120kW)",
+    "name": "ネッツトヨタ愛媛　だんだんPARK　No.1 (90kW)",
     "address": "愛媛県松山市空港通２丁目６−３３",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 33.8279937,
     "lng": 132.7402221,
-    "powerKw": 120,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -9519,29 +9523,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "福岡トヨタ　北九州本店　No.1 (180kW)",
+    "name": "福岡トヨタ　北九州本店　No.1 (150kW)",
     "address": "福岡県北九州市小倉北区貴船町２−２",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.8715604,
     "lng": 130.8727115,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "福岡トヨタ　久留米本店　No.1 (180kW)",
+    "name": "福岡トヨタ　久留米本店　No.1 (150kW)",
     "address": "福岡県久留米市天神町２−３８",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.3103602,
     "lng": 130.5231919,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -9662,16 +9666,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ西日本　ユーロード百年パーク店　No.1 (120kW)",
+    "name": "ネッツトヨタ西日本　ユーロード百年パーク店　No.1 (90kW)",
     "address": "福岡県久留米市百年公園２−６",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 33.3221274,
     "lng": 130.5315165,
-    "powerKw": 120,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -9734,8 +9738,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 33.1442896,
-    "lng": 129.7854668,
+    "lat": 33.1442302,
+    "lng": 129.7853709,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9779,16 +9783,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ熊本　アンビー合志店 (150kW)",
-    "address": "熊本県合志市竹迫２２９８",
+    "name": "熊本トヨペット　合志店 (157kW)",
+    "address": "熊本県合志市竹迫２２１７−７",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      150
+      157
     ],
-    "lat": 32.8808098,
-    "lng": 130.7832395,
-    "powerKw": 150,
+    "lat": 32.8799082,
+    "lng": 130.7822092,
+    "powerKw": 157,
     "direction": "none"
   },
   {
@@ -9864,8 +9868,8 @@ const CHARGER_DATA = [
     "powers": [
       150
     ],
-    "lat": 31.5876471,
-    "lng": 130.547283,
+    "lat": 31.5873286,
+    "lng": 130.5470773,
     "powerKw": 150,
     "direction": "none"
   },
@@ -9909,16 +9913,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ鹿児島　POLDER Terrace　No.1 (180kW)",
+    "name": "トヨタカローラ鹿児島　POLDER Terrace　No.1 (90kW)",
     "address": "鹿児島県鹿児島市東開町５－４０",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 31.5380115,
     "lng": 130.5372291,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -9983,41 +9987,180 @@ const CHARGER_DATA = [
     "direction": "up"
   },
   {
-    "name": "ネッツトヨタ仙台　日の出店　No.2 (180kW)",
+    "name": "のと里山海道　別所岳ＳＡ",
+    "address": "石川県七尾市中島町田岸ソ１ー５９",
+    "type": "emp",
+    "powers": [
+      30
+    ],
+    "lat": 37.1785651,
+    "lng": 136.8554611,
+    "powerKw": 30
+  },
+  {
+    "name": "阪神高速道路　泉大津ＰＡ（海側）",
+    "address": "大阪府泉大津市なぎさ町６ー１",
+    "type": "sa_pa",
+    "powers": [
+      90
+    ],
+    "lat": 34.5085211,
+    "lng": 135.3955604,
+    "powerKw": 90
+  },
+  {
+    "name": "AGHトヨタ札幌　レクサス札幌中央 (150kW)",
+    "address": "北海道札幌市中央区南６条西６丁目９番地",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 43.0530079,
+    "lng": 141.3494803,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ仙台　日の出店　No.2 (150kW)",
     "address": "宮城県仙台市宮城野区日の出町２丁目１‐１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 38.2689818,
     "lng": 140.9307422,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ仙台　泉バイパス店　No.2 (180kW)",
+    "name": "ネッツトヨタ仙台　泉バイパス店　No.2 (150kW)",
     "address": "宮城県仙台市泉区市名坂字寺下３４－１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 38.3236491,
     "lng": 140.8949235,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ福島　福島丸子店　No.2 (180kW)",
+    "name": "秋田トヨタ　臨海店 (150kW)",
+    "address": "秋田県秋田市川尻町字大川反２２３－２４５",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 39.71416000000001,
+    "lng": 140.08685,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福島トヨタ いわき四倉店 (150kW)",
+    "address": "福島県いわき市四倉町東２丁目１２７番地",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 37.1022629,
+    "lng": 140.9870252,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福島トヨタ いわき小名浜店 (150kW)",
+    "address": "福島県いわき市小名浜字山神北１２８番地１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.9493349,
+    "lng": 140.8844842,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福島トヨペット ふくしま南中央店 (150kW)",
+    "address": "福島県福島市南中央３－３３",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 37.7582168,
+    "lng": 140.4355681,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ福島　福島丸子店　No.2 (150kW)",
     "address": "福島県福島市丸子字中ノ町12",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 37.7884373,
+    "lng": 140.486983,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "茨城トヨタ　勝田店 (150kW)",
+    "address": "茨城県ひたちなか市稲田１１６９番地１０",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.429871,
+    "lng": 140.5227262,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "茨城トヨタ　つくば学園の森店 (150kW)",
+    "address": "茨城県つくば市学園の森三丁目５０−８",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.0889557,
+    "lng": 140.0746067,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ南茨城　坂東店　No.1 (180kW)",
+    "address": "茨城県坂東市辺田284-1",
     "type": "teemo",
     "network": "teemo",
     "powers": [
       180
     ],
-    "lat": 37.7884373,
-    "lng": 140.486983,
+    "lat": 36.032671,
+    "lng": 139.899206,
+    "powerKw": 180,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ南茨城　坂東店　No.2 (180kW)",
+    "address": "茨城県坂東市辺田284-1",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      180
+    ],
+    "lat": 36.032671,
+    "lng": 139.899206,
     "powerKw": 180,
     "direction": "none"
   },
@@ -10035,81 +10178,289 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ水戸　内原バイパス店　No.2 (180kW)",
+    "name": "ネッツトヨタ水戸　内原バイパス店　No.2 (90kW)",
     "address": "茨城県水戸市内原１－１５１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 36.3734365,
     "lng": 140.352178,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "栃木トヨタ　足利店　No.2 (120kW)",
+    "name": "栃木トヨタ　足利店　No.2 (90kW)",
     "address": "栃木県足利市山川町７５９－１",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 36.3272809,
     "lng": 139.4779837,
-    "powerKw": 120,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "トヨタモビリティ東京　本社　No.2 (180kW)",
+    "name": "トヨタカローラ栃木　中古車 つるた (150kW)",
+    "address": "栃木県宇都宮市鶴田町１５１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.5449507,
+    "lng": 139.8505102,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "埼玉トヨタ　本庄早稲田店 (150kW)",
+    "address": "埼玉県本庄市早稲田の杜１丁目９番２３号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.2191465,
+    "lng": 139.1818896,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "埼玉トヨペット　浦和美園支店 (150kW)",
+    "address": "埼玉県さいたま市岩槻区美園東２−１−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.900243,
+    "lng": 139.7320514,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ埼玉　北本BASE (150kW)",
+    "address": "埼玉県北本市宮内5-54",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.0429969,
+    "lng": 139.5420015,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "千葉トヨペット　おおあみ白里店 (150kW)",
+    "address": "千葉県大網白里市経田３９−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.5154946,
+    "lng": 140.3228483,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ千葉　南柏店 (150kW)",
+    "address": "千葉県流山市向小金１－３０２",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.8440325,
+    "lng": 139.9484258,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタモビリティ東京　本社　No.2 (90kW)",
     "address": "東京都港区芝浦４丁目８−３ トヨタ芝浦ビル",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.6392732,
     "lng": 139.7455506,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "トヨタモビリティ東京　虎ノ門店　No.2 (180kW)",
+    "name": "トヨタモビリティ東京　虎ノ門店　No.2 (90kW)",
     "address": "東京都港区虎ノ門１丁目２番１３号",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.6691126,
     "lng": 139.7479787,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ山梨　甲斐アルプス店　No.2 (180kW)",
+    "name": "ネッツトヨタ東都　西新井店 (150kW)",
+    "address": "東京都足立区谷在家１−２３−７",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.7890625,
+    "lng": 139.7703045,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタモビリティ神奈川　戸塚下倉田店　No.1 (100kW)",
+    "address": "神奈川県横浜市戸塚区下倉田町１４０",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      100
+    ],
+    "lat": 35.3853968,
+    "lng": 139.5360456,
+    "powerKw": 100,
+    "direction": "none"
+  },
+  {
+    "name": "ウエインズトヨタ神奈川　池辺店 (157kW)",
+    "address": "神奈川県横浜市都筑区池辺町４８１０−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      157
+    ],
+    "lat": 35.5175527,
+    "lng": 139.5764413,
+    "powerKw": 157,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ富山　婦中店　No.1 (150kW)",
+    "address": "富山県富山市婦中町下轡田８００",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.6650758,
+    "lng": 137.1790712,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ富山　婦中店　No.2 (150kW)",
+    "address": "富山県富山市婦中町下轡田８００",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.6650758,
+    "lng": 137.1790712,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタモビリティ石川　金沢本店　No.1 (100kW)",
+    "address": "石川県金沢市浅野本町口104",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      100
+    ],
+    "lat": 36.58293,
+    "lng": 136.6627821,
+    "powerKw": 100,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ石川　西泉店 (157kW)",
+    "address": "石川県金沢市西泉2-178",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      157
+    ],
+    "lat": 36.549784,
+    "lng": 136.633491,
+    "powerKw": 157,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ福井　GR Garage 福井 Harue (150kW)",
+    "address": "福井県坂井市春江町藤鷲塚３６－９",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 36.1476726,
+    "lng": 136.2191556,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "アポロステーションASKアルプス通りプラザSS　No.1 (150kW)",
+    "address": "山梨県甲府市上石田1丁目14-23",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.6572777,
+    "lng": 138.5497968,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "アポロステーションASKアルプス通りプラザSS　No.2 (150kW)",
+    "address": "山梨県甲府市上石田1丁目14-23",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.6572777,
+    "lng": 138.5497968,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ山梨　甲斐アルプス店　No.2 (150kW)",
     "address": "山梨県甲斐市下今井１０５５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 35.6817048,
     "lng": 138.486544,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ愛知　野並店　No.2 (180kW)",
+    "name": "トヨタカローラ愛知　野並店　No.2 (90kW)",
     "address": "愛知県名古屋市天白区野並二丁目２４番地",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 35.1036814,
     "lng": 136.9531557,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -10123,6 +10474,32 @@ const CHARGER_DATA = [
     "lat": 35.1769828,
     "lng": 136.9396499,
     "powerKw": 100,
+    "direction": "none"
+  },
+  {
+    "name": "愛知トヨタEAST　みよし店 (150kW)",
+    "address": "愛知県みよし市三好町小坂８６番１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.090296,
+    "lng": 137.07648,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "愛知トヨタWEST　レクサスCPO昭和 (90kW)",
+    "address": "愛知県名古屋市昭和区高辻町３－８－１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      90
+    ],
+    "lat": 35.1395871,
+    "lng": 136.9161109,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -10178,6 +10555,19 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
+    "name": "ネッツトヨタびわこ　栗東店 (150kW)",
+    "address": "滋賀県栗東市出庭５１３−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 35.0368693,
+    "lng": 136.0086226,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
     "name": "ネッツトヨタヤサカ　松井山手店　No.2 (90kW)",
     "address": "京都府京田辺市山手中央4-3",
     "type": "teemo",
@@ -10204,29 +10594,29 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ神戸　三田店　No.2 (180kW)",
+    "name": "トヨタカローラ神戸　三田店　No.2 (150kW)",
     "address": "兵庫県三田市福島３丁目１番地",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 34.9095782,
     "lng": 135.210262,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ神戸　ネッツテラス尼崎　No.2 (180kW)",
+    "name": "ネッツトヨタ神戸　ネッツテラス尼崎　No.2 (90kW)",
     "address": "兵庫県尼崎市名神町１丁目１８－２５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 34.7428567,
     "lng": 135.4150006,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -10282,6 +10672,19 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
+    "name": "鳥取トヨペット　鳥取店 (157kW)",
+    "address": "鳥取県鳥取市安長８５０",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      157
+    ],
+    "lat": 35.513117,
+    "lng": 134.2155069,
+    "powerKw": 157,
+    "direction": "none"
+  },
+  {
     "name": "広島トヨペット　廿日市店　No.2 (180kW)",
     "address": "広島県廿日市市串戸１丁目８－１８",
     "type": "teemo",
@@ -10308,55 +10711,237 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ愛媛　中央通店　No.2 (180kW)",
+    "name": "ネッツトヨタ徳島　藍住店 (150kW)",
+    "address": "徳島県板野郡藍住町徳命字元村東３１−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 34.1178366,
+    "lng": 134.500139,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ愛媛　中央通店　No.2 (150kW)",
     "address": "愛媛県松山市中央１丁目１６−５",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.854963,
     "lng": 132.7501074,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ愛媛　だんだんＰＡＲＫ　No.2 (120kW)",
+    "name": "ネッツトヨタ愛媛　だんだんPARK　No.2 (90kW)",
     "address": "愛媛県松山市空港通２丁目６−３３",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 33.8279937,
     "lng": 132.7402221,
-    "powerKw": 120,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "福岡トヨタ　北九州本店　No.2 (180kW)",
+    "name": "福岡トヨタ　福津店　No.1 (150kW)",
+    "address": "福岡県福津市日蒔野６−６−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.7568778,
+    "lng": 130.4972534,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨタ　福津店　No.2 (150kW)",
+    "address": "福岡県福津市日蒔野６−６−１",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.7568778,
+    "lng": 130.4972534,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨタ　春日店　No.1 (150kW)",
+    "address": "福岡県春日市春日1-84",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.5240749,
+    "lng": 130.4679406,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨタ　春日店　No.2 (150kW)",
+    "address": "福岡県春日市春日1-84",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.5240749,
+    "lng": 130.4679406,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨタ　北九州本店　No.2 (150kW)",
     "address": "福岡県北九州市小倉北区貴船町２−２",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.8715604,
     "lng": 130.8727115,
-    "powerKw": 180,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "福岡トヨタ　久留米本店　No.2 (180kW)",
+    "name": "福岡トヨタ　久留米本店　No.2 (150kW)",
     "address": "福岡県久留米市天神町２−３８",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      150
     ],
     "lat": 33.3103602,
     "lng": 130.5231919,
-    "powerKw": 180,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　小倉店　No.1 (150kW)",
+    "address": "福岡県北九州市小倉北区三萩野1-1-43",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.8739158,
+    "lng": 130.8828631,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　小倉店　No.2 (150kW)",
+    "address": "福岡県北九州市小倉北区三萩野1-1-43",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.8739158,
+    "lng": 130.8828631,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　本城店　No.1 (150kW)",
+    "address": "福岡県北九州市八幡西区千代ケ崎３−１４−２２",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.8805502,
+    "lng": 130.7188778,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　本城店　No.2 (150kW)",
+    "address": "福岡県北九州市八幡西区千代ケ崎３−１４−２２",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.8805502,
+    "lng": 130.7188778,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　櫛原店　No.1 (150kW)",
+    "address": "福岡県久留米市東櫛原町１０２５",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.3240476,
+    "lng": 130.5167112,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "福岡トヨペット　櫛原店　No.2 (150kW)",
+    "address": "福岡県久留米市東櫛原町１０２５",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.3240476,
+    "lng": 130.5167112,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "鹿児島トヨペット　鹿屋店　No.1 (150kW)",
+    "address": "福岡県鹿屋市寿４丁目６番６０号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 31.3876579,
+    "lng": 130.8757653,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "鹿児島トヨペット　鹿屋店　No.2 (150kW)",
+    "address": "福岡県鹿屋市寿４丁目６番６０号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 31.3876579,
+    "lng": 130.8757653,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタカローラ博多　小森江店 (150kW)",
+    "address": "福岡県北九州市門司区小森江２丁目３番５号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.9188191,
+    "lng": 130.941184,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -10373,16 +10958,81 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "ネッツトヨタ西日本　ユーロード百年パーク店　No.2 (120kW)",
+    "name": "ネッツトヨタ福岡　松島店　No.1 (150kW)",
+    "address": "福岡県福岡市東区松島3丁目31番1号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.6273671,
+    "lng": 130.4402911,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ福岡　松島店　No.2 (150kW)",
+    "address": "福岡県福岡市東区松島3丁目31番1号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 33.6273671,
+    "lng": 130.4402911,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ西日本　ユーロード新宮店　No.1 (180kW)",
+    "address": "福岡県糟屋郡新宮町上府北2丁目9番1号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      180
+    ],
+    "lat": 33.7101517,
+    "lng": 130.4556513,
+    "powerKw": 180,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ西日本　ユーロード新宮店　No.2 (180kW)",
+    "address": "福岡県糟屋郡新宮町上府北2丁目9番1号",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      180
+    ],
+    "lat": 33.7101517,
+    "lng": 130.4556513,
+    "powerKw": 180,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ西日本　ユーロード百年パーク店　No.2 (90kW)",
     "address": "福岡県久留米市百年公園２−６",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      120
+      90
     ],
     "lat": 33.3221274,
     "lng": 130.5315165,
-    "powerKw": 120,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "ネッツトヨタ熊本　アンビー合志店 (150kW)",
+    "address": "熊本県合志市竹迫２２９８",
+    "type": "teemo",
+    "network": "teemo",
+    "powers": [
+      150
+    ],
+    "lat": 32.8808098,
+    "lng": 130.7832395,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -10399,16 +11049,16 @@ const CHARGER_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタカローラ鹿児島　POLDER Terrace　No.2 (180kW)",
+    "name": "トヨタカローラ鹿児島　POLDER Terrace　No.2 (90kW)",
     "address": "鹿児島県鹿児島市東開町５－４０",
     "type": "teemo",
     "network": "teemo",
     "powers": [
-      180
+      90
     ],
     "lat": 31.5380115,
     "lng": 130.5372291,
-    "powerKw": 180,
+    "powerKw": 90,
     "direction": "none"
   }
 ];

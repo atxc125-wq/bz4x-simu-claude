@@ -12,6 +12,18 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
+    "name": "ABB 充電スタンド (150kW)",
+    "address": "日本、〒279-0043 千葉県浦安市富士見４丁目２ 4-2-28 浦安市富士見 2790043 千葉県",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 35.64963,
+    "lng": 139.89033999999998,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
     "name": "ニチコン 充電スタンド (90kW)",
     "address": "日本、〒279-0002 千葉県浦安市北栄４丁目９−１",
     "type": "normal",
@@ -21,18 +33,6 @@ const CHARGER_V2_DATA = [
     "lat": 35.6626889,
     "lng": 139.90633499999998,
     "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "ABB 充電スタンド (150kW)",
-    "address": "日本、〒279-0043 千葉県浦安市富士見４丁目２−２８",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.6493432,
-    "lng": 139.8902508,
-    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -72,20 +72,20 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒070-0010 北海道旭川市大雪通４丁目４９０−１１１",
+    "name": "EV充電スタンド (90kW)",
+    "address": "日本、〒070-0010 北海道旭川市大雪通５丁目４９５−１",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 43.7786511,
-    "lng": 142.3853637,
-    "powerKw": 150,
+    "lat": 43.779002999999996,
+    "lng": 142.3853275,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒070-0871 北海道旭川市春光１条７丁目１",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "1-7-1-1, ７丁目-１ 春光１条 旭川市 北海道 070-0871 日本",
     "type": "normal",
     "powers": [
       90
@@ -96,7 +96,7 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
+    "name": "Nissan 充電スタンド (90kW)",
     "address": "日本、〒079-8412 北海道旭川市永山２条１０丁目２−１３",
     "type": "normal",
     "powers": [
@@ -105,18 +105,6 @@ const CHARGER_V2_DATA = [
     "lat": 43.7988931,
     "lng": 142.415069,
     "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒071-8111 北海道旭川市東鷹栖東１条２丁目２６９−２２４",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 43.8232058,
-    "lng": 142.41465399999998,
-    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -141,6 +129,18 @@ const CHARGER_V2_DATA = [
     "lat": 42.987930299999995,
     "lng": 141.56975749999998,
     "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Flash 充電スタンド (240kW)",
+    "address": "日本、〒061-1273 北海道北広島市大曲柏葉５丁目2−６ 北広島市 北海道",
+    "type": "normal",
+    "powers": [
+      240
+    ],
+    "lat": 42.962658999999995,
+    "lng": 141.4901989,
+    "powerKw": 240,
     "direction": "none"
   },
   {
@@ -192,15 +192,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒160-0023 東京都新宿区西新宿２丁目８−４",
+    "name": "e-Mobility Power 充電スタンド (150kW)",
+    "address": "日本、〒231-0001 神奈川県横浜市中区新港１丁目５−地先",
     "type": "normal",
     "powers": [
-      90
+      150
     ],
-    "lat": 35.689751199999996,
-    "lng": 139.6910337,
-    "powerKw": 90,
+    "lat": 35.452356699999996,
+    "lng": 139.6409007,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -216,63 +216,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒231-0001 神奈川県横浜市中区新港１丁目５−地先",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.452356699999996,
-    "lng": 139.6409007,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒220-0061 神奈川県横浜市西区久保町９",
+    "name": "電気自動車充電スタンド (90kW)",
+    "address": "日本、〒220-0022 神奈川県横浜市西区花咲町６丁目１３９",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 35.452442999999995,
-    "lng": 139.6094918,
+    "lat": 35.456316799999996,
+    "lng": 139.62531289999998,
     "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒231-0035 神奈川県横浜市中区千歳町２−８",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.4372441,
-    "lng": 139.6343046,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産 充電スタンド (90kW)",
-    "address": "日本、〒220-0011 神奈川県横浜市西区高島１丁目１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.4629735,
-    "lng": 139.6258829,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット Charging Station (150kW)",
-    "address": "日本、〒220-0012 神奈川県横浜市西区みなとみらい３丁目５−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.4582125,
-    "lng": 139.6318305,
-    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -288,26 +240,38 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタ 充電スタンド (150kW)",
-    "address": "日本、〒231-0023 神奈川県横浜市中区山下町６５",
+    "name": "EV充電スポット Charging Station (150kW)",
+    "address": "日本、〒220-0012 神奈川県横浜市西区みなとみらい３丁目５−１",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 35.4430897,
-    "lng": 139.6499699,
+    "lat": 35.4582125,
+    "lng": 139.6318305,
     "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "電気自動車充電スタンド (90kW)",
-    "address": "日本、〒220-0074 神奈川県横浜市西区南浅間町１−１",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒231-0035 神奈川県横浜市中区千歳町２−８",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 35.4571587,
-    "lng": 139.6104503,
+    "lat": 35.4372535,
+    "lng": 139.6343062,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "1 Kubomachi,, ９ 久保町 西区 横浜市 神奈川県 220-0061 日本",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 35.452442999999995,
+    "lng": 139.6094918,
     "powerKw": 90,
     "direction": "none"
   },
@@ -324,7 +288,7 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "PowerX 充電スタンド (150kW)",
+    "name": "電気自動車充電スタンド (150kW)",
     "address": "日本、〒530-0011 大阪府大阪市北区大深町３−１",
     "type": "normal",
     "powers": [
@@ -332,42 +296,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 34.7057745,
     "lng": 135.49507649999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒530-0011 大阪府大阪市北区大深町１−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.7041426,
-    "lng": 135.4963309,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "PowerX 充電スタンド (150kW)",
-    "address": "日本、〒553-0003 大阪府大阪市福島区福島４丁目２−７８ 駐車場",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.691966199999996,
-    "lng": 135.4819578,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "PowerX 充電スタンド (150kW)",
-    "address": "日本、〒553-0003 大阪府大阪市福島区福島７丁目２０ 大阪府大阪市福島区福島7-20-1 KM西梅田ビルB2 大阪市福島区 JP",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.7002005,
-    "lng": 135.4860654,
     "powerKw": 150,
     "direction": "none"
   },
@@ -408,6 +336,42 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
+    "name": "PowerX 充電スタンド (120kW)",
+    "address": "日本、〒553-0003 大阪府大阪市福島区福島４丁目２−７８ 駐車場",
+    "type": "normal",
+    "powers": [
+      120
+    ],
+    "lat": 34.691966199999996,
+    "lng": 135.4819578,
+    "powerKw": 120,
+    "direction": "none"
+  },
+  {
+    "name": "PowerX 充電スタンド (120kW)",
+    "address": "日本、〒530-0011 大阪府大阪市北区大深町４−２０",
+    "type": "normal",
+    "powers": [
+      120
+    ],
+    "lat": 34.7038793,
+    "lng": 135.4953772,
+    "powerKw": 120,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタ充電ステーション (150kW)",
+    "address": "日本、〒542-0081 大阪府大阪市中央区南船場１丁目１０−１１",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 34.6753778,
+    "lng": 135.508718,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
     "name": "e-Mobility Power 充電スタンド (150kW)",
     "address": "日本、〒460-0007 愛知県名古屋市中区新栄１丁目４６−３３",
     "type": "normal",
@@ -432,7 +396,19 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "Tesla充電スタンド (150kW)",
+    "name": "e-Mobility Power 充電スタンド (150kW)",
+    "address": "日本、〒460-0008 愛知県名古屋市中区栄３丁目３４ 栄3丁目34-30 名古屋市中区 4600008 愛知県",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 35.16325,
+    "lng": 136.90431999999998,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "Tesla Supercharger (150kW)",
     "address": "日本、〒462-0846 愛知県名古屋市北区名城１丁目２ 駐車場",
     "type": "normal",
     "powers": [
@@ -444,15 +420,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット Charging Station (150kW)",
-    "address": "日本、〒460-0008 愛知県名古屋市中区栄１丁目３−３",
+    "name": "Tesla Supercharger (250kW)",
+    "address": "日本、〒451-0051 愛知県名古屋市西区則武新町３丁目１−１７",
     "type": "normal",
     "powers": [
-      150
+      250
     ],
-    "lat": 35.1677612,
-    "lng": 136.89482569999998,
-    "powerKw": 150,
+    "lat": 35.179441,
+    "lng": 136.87930599999999,
+    "powerKw": 250,
     "direction": "none"
   },
   {
@@ -468,39 +444,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒460-0008 愛知県名古屋市中区栄３丁目３４−３０",
+    "name": "PowerX 充電スタンド (150kW)",
+    "address": "日本、〒460-0003 愛知県名古屋市中区錦３丁目２３−２３",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 35.1628459,
-    "lng": 136.90417109999999,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "PowerX 充電スタンド (120kW)",
-    "address": "日本、〒460-0003 愛知県名古屋市中区錦３丁目２３−２３",
-    "type": "normal",
-    "powers": [
-      120
-    ],
     "lat": 35.1694041,
     "lng": 136.9052187,
-    "powerKw": 120,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒060-0032 北海道札幌市中央区北２条東１４丁目４−１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 43.067397199999995,
-    "lng": 141.3786146,
-    "powerKw": 90,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -516,27 +468,27 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "Nissan 充電スタンド (90kW)",
-    "address": "日本、〒064-0808 北海道札幌市中央区南８条西１１丁目２",
+    "name": "電気自動車充電スタンド (90kW)",
+    "address": "日本、〒060-0032 北海道札幌市中央区北２条東１４丁目４−１",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 43.0494146,
-    "lng": 141.3420252,
+    "lat": 43.0674224,
+    "lng": 141.3786202,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒812-0007 福岡県福岡市博多区東比恵１丁目３−１７",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒064-0808 北海道札幌市中央区南８条西１１丁目２ 南8条西11丁目2-1 札幌市中央区 0640808 北海道",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 33.5901676,
-    "lng": 130.4290447,
-    "powerKw": 150,
+    "lat": 43.0494203,
+    "lng": 141.3420286,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -548,30 +500,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 33.5908993,
     "lng": 130.4103987,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "Panasonic 充電スタンド (150kW)",
-    "address": "日本、〒810-0064 福岡県福岡市中央区地行１丁目８−１０",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 33.5886888,
-    "lng": 130.36616469999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "ABB 充電スタンド (150kW)",
-    "address": "日本、〒815-0031 福岡県福岡市南区清水１丁目２４−２８",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 33.5691573,
-    "lng": 130.418142,
     "powerKw": 150,
     "direction": "none"
   },
@@ -588,15 +516,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒810-0022 福岡県福岡市中央区薬院３丁目１４−１６",
+    "name": "Panasonic 充電スタンド (180kW)",
+    "address": "日本、〒810-0064 福岡県福岡市中央区地行１丁目８−１０",
     "type": "normal",
     "powers": [
-      90
+      180
     ],
-    "lat": 33.58042350000001,
-    "lng": 130.3978891,
-    "powerKw": 90,
+    "lat": 33.5886888,
+    "lng": 130.36616469999998,
+    "powerKw": 180,
     "direction": "none"
   },
   {
@@ -624,19 +552,55 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産 充電スタンド (90kW)",
-    "address": "日本、〒812-8632 福岡県福岡市博多区千代１丁目２１",
+    "name": "EV充電スタンド（ファミリーマート福岡港店） (90kW)",
+    "address": "日本、〒810-0075 福岡県福岡市中央区港３丁目４−６",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 33.602193899999996,
-    "lng": 130.417733,
+    "lat": 33.5989887,
+    "lng": 130.3786625,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "日産 充電スタンド (90kW)",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒810-0022 福岡県福岡市中央区薬院３丁目１４−１６",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 33.58042350000001,
+    "lng": 130.3978891,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Japan 充電スタンド (90kW)",
+    "address": "日本、〒815-0031 福岡県福岡市南区清水１丁目２４−２４",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 33.5691573,
+    "lng": 130.418142,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Tesla Supercharger (250kW)",
+    "address": "日本、〒812-0016 福岡県福岡市博多区博多駅南６丁目５−２７",
+    "type": "normal",
+    "powers": [
+      250
+    ],
+    "lat": 33.577428999999995,
+    "lng": 130.432439,
+    "powerKw": 250,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
     "address": "日本、〒210-0003 神奈川県川崎市川崎区堀之内町１０−１２",
     "type": "normal",
     "powers": [
@@ -672,18 +636,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒651-0076 兵庫県神戸市中央区吾妻通３丁目１−８",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.6985889,
-    "lng": 135.2057824,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
     "name": "EV充電スポット Charging Station (150kW)",
     "address": "日本、〒650-0045 兵庫県神戸市中央区港島８丁目１１−２",
     "type": "normal",
@@ -708,15 +660,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒657-0042 兵庫県神戸市灘区烏帽子町３丁目３",
+    "name": "PowerX 充電スタンド (150kW)",
+    "address": "日本、〒650-0004 兵庫県神戸市中央区中山手通３丁目１７−１",
     "type": "normal",
     "powers": [
-      90
+      150
     ],
-    "lat": 34.710073699999995,
-    "lng": 135.2351821,
-    "powerKw": 90,
+    "lat": 34.6956442,
+    "lng": 135.1866177,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -732,75 +684,63 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "PowerX 充電スタンド (150kW)",
-    "address": "日本、〒650-0004 兵庫県神戸市中央区中山手通３丁目１７−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.6956442,
-    "lng": 135.1866177,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒658-0044 兵庫県神戸市東灘区御影塚町２丁目１３",
+    "name": "日産 充電スタンド (90kW)",
+    "address": "11 Eboshi-cho, ３丁目-３ 烏帽子町 灘区 神戸市 兵庫県 657-0042 日本",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.7122124,
-    "lng": 135.248918,
+    "lat": 34.710073699999995,
+    "lng": 135.2351821,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "Tesla充電スタンド (250kW)",
-    "address": "日本、〒658-0054 兵庫県神戸市東灘区御影中町３丁目２−１",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 34.715298,
-    "lng": 135.254975,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒615-0072 京都府京都市右京区山ノ内池尻町８−２",
+    "name": "トヨタEV充電スポット 充電スタンド (150kW)",
+    "address": "日本、〒651-0076 兵庫県神戸市中央区吾妻通２丁目１−３ 神戸市中央区 兵庫県",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 35.0040932,
-    "lng": 135.7198435,
+    "lat": 34.699022899999996,
+    "lng": 135.2070072,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "Panasonic 充電スタンド (150kW)",
+    "address": "日本、〒606-8343 京都府京都市左京区岡崎成勝寺町９−１ 第2展示場",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 35.013273399999996,
+    "lng": 135.78171229999998,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "Higashiko Takadake 充電スタンド (150kW)",
+    "address": "日本、〒615-0042 京都府京都市右京区西院東中水町１７",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 34.9944576,
+    "lng": 135.73338959999998,
     "powerKw": 150,
     "direction": "none"
   },
   {
     "name": "Nissan 充電スタンド (90kW)",
-    "address": "日本、〒601-8357 京都府京都市南区吉祥院石原堂ノ後西町",
+    "address": "日本、〒606-8237 京都府京都市左京区田中上大久保町15 3",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.966790599999996,
-    "lng": 135.727056,
+    "lat": 35.038082599999996,
+    "lng": 135.78218189999998,
     "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒330-0835 埼玉県さいたま市大宮区北袋町２丁目１９３−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.893535199999995,
-    "lng": 139.6430675,
-    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -816,32 +756,20 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (90kW)",
-    "address": "日本、〒338-0014 埼玉県さいたま市中央区上峰３丁目１ 埼玉県さいたま市中央区上峰3-1-4 さいたま市桜区 JP",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.8704077,
-    "lng": 139.6204726,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒330-0074 埼玉県さいたま市浦和区北浦和５丁目６−１",
+    "name": "Porsche Japan Charging Station (150kW)",
+    "address": "日本、〒330-0835 埼玉県さいたま市大宮区北袋町２丁目１９３−１",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 35.8735256,
-    "lng": 139.6405289,
+    "lat": 35.893535199999995,
+    "lng": 139.6430675,
     "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒338-0002 埼玉県さいたま市中央区下落合４丁目２４",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "4-24-15 Shimo-Ochiai, ４丁目-２４ 下落合 中央区 さいたま市 埼玉県 338-0002 日本",
     "type": "normal",
     "powers": [
       90
@@ -852,51 +780,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒336-0932 埼玉県さいたま市緑区中尾１３１４",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.877372699999995,
-    "lng": 139.68556089999998,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒734-0014 広島県広島市南区宇品西３丁目４−２３",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.361340999999996,
-    "lng": 132.45944749999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒733-0031 広島県広島市西区観音町１５−２０",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.394411999999996,
-    "lng": 132.4379516,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット 充電スタンド (150kW)",
+    "name": "EV充電スポット 充電スタンド (180kW)",
     "address": "日本、〒733-0036 広島県広島市西区観音新町２丁目７−４２",
     "type": "normal",
     "powers": [
-      150
+      180
     ],
     "lat": 34.3796422,
     "lng": 132.4234684,
-    "powerKw": 150,
+    "powerKw": 180,
     "direction": "none"
   },
   {
@@ -912,39 +804,27 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "PowerX 充電スタンド (150kW)",
+    "name": "BMW 充電スタンド (180kW)",
+    "address": "日本、〒734-0014 広島県広島市南区宇品西３丁目４−２３",
+    "type": "normal",
+    "powers": [
+      180
+    ],
+    "lat": 34.361340999999996,
+    "lng": 132.45944749999998,
+    "powerKw": 180,
+    "direction": "none"
+  },
+  {
+    "name": "PowerX 充電スタンド (120kW)",
     "address": "日本、〒733-0036 広島県広島市西区観音新町４丁目８−５２",
     "type": "normal",
     "powers": [
-      150
+      120
     ],
     "lat": 34.3730155,
     "lng": 132.4218869,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒733-0034 広島県広島市西区南観音町９",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.3871641,
-    "lng": 132.43233759999998,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒733-0003 広島県広島市西区三篠町１丁目３−２６",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.4118836,
-    "lng": 132.4537672,
-    "powerKw": 150,
+    "powerKw": 120,
     "direction": "none"
   },
   {
@@ -960,19 +840,43 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒732-0816 広島県広島市南区比治山本町１７−１２",
+    "name": "EV充電スポット 充電スタンド (150kW)",
+    "address": "日本、〒733-0012 広島県広島市西区中広町１丁目３−１７ 広島市西区 広島県",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 34.4019018,
+    "lng": 132.44189839999999,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒733-0034 広島県広島市西区南観音９−２７",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.3814749,
-    "lng": 132.46734899999998,
+    "lat": 34.3871641,
+    "lng": 132.43233759999998,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
+    "name": "e-Mobility Power 充電スタンド (150kW)",
+    "address": "日本、〒984-0823 宮城県仙台市若林区遠見塚１丁目１８ 遠見塚1-18-36 仙台市若林区 9840823 宮城県",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 38.23664,
+    "lng": 140.91277,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "日産 充電スタンド (90kW)",
     "address": "日本、〒983-0036 宮城県仙台市宮城野区苦竹２丁目２−１",
     "type": "normal",
     "powers": [
@@ -984,26 +888,14 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒982-0001 宮城県仙台市太白区八本松２丁目１−１０",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 38.2287156,
-    "lng": 140.8894578,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (90kW)",
-    "address": "日本、〒989-3161 宮城県仙台市青葉区折立１丁目２３−１",
+    "name": "E-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒984-0826 宮城県仙台市若林区若林２丁目７−３５",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 38.264704699999996,
-    "lng": 140.8101525,
+    "lat": 38.2315103,
+    "lng": 140.8985813,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1020,42 +912,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒260-0822 千葉県千葉市中央区蘇我１丁目１６−１６",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.5739886,
-    "lng": 140.12912459999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒261-0001 千葉県千葉市美浜区幸町２丁目２１−１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.6244004,
-    "lng": 140.0915039,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "電気自動車充電スタンド (150kW)",
-    "address": "日本、〒260-0045 千葉県千葉市中央区弁天３丁目１−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.6213797,
-    "lng": 140.1163459,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
     "name": "トヨタ 充電スタンド (150kW)",
     "address": "日本、〒260-0028 千葉県千葉市中央区新町 千葉県千葉市中央区新町10 千葉市中央区 JP",
     "type": "normal",
@@ -1068,26 +924,38 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒261-0005 千葉県千葉市美浜区稲毛海岸５丁目１−２４",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.6386537,
-    "lng": 140.076188,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
     "name": "PowerX 充電スタンド (150kW)",
-    "address": "日本、〒263-0051 千葉県千葉市稲毛区園生町３７７−１",
+    "address": "日本、〒260-0045 千葉県千葉市中央区弁天３丁目１−１",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 35.6522049,
-    "lng": 140.11821,
+    "lat": 35.6213797,
+    "lng": 140.1163459,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒261-0001 千葉県千葉市美浜区幸町２丁目２１−１",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 35.6244004,
+    "lng": 140.0915039,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "電気自動車充電スタンド (150kW)",
+    "address": "日本、〒261-0002 千葉県千葉市美浜区新港１７６−２",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 35.620917399999996,
+    "lng": 140.0814277,
     "powerKw": 150,
     "direction": "none"
   },
@@ -1104,26 +972,14 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "ENECHANGE EV 充電スタンド (150kW)",
-    "address": "日本、〒803-0813 福岡県北九州市小倉北区城内１−１",
+    "name": "Porsche Japan Charging Station (150kW)",
+    "address": "日本、〒260-0822 千葉県千葉市中央区蘇我１丁目１６−１６",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 33.8829012,
-    "lng": 130.87439659999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒802-0021 福岡県北九州市小倉北区高浜１丁目１−２５ Ａｕｄｉ北九州",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 33.8840759,
-    "lng": 130.8944608,
+    "lat": 35.5739886,
+    "lng": 140.12912459999998,
     "powerKw": 150,
     "direction": "none"
   },
@@ -1152,27 +1008,27 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒803-0834 福岡県北九州市小倉北区都２丁目１３",
+    "name": "Porsche Japan Charging Station (150kW)",
+    "address": "日本、〒802-0021 福岡県北九州市小倉北区高浜１丁目１−２５ Ａｕｄｉ北九州",
     "type": "normal",
     "powers": [
-      90
+      150
     ],
-    "lat": 33.8785963,
-    "lng": 130.84625119999998,
-    "powerKw": 90,
+    "lat": 33.8840759,
+    "lng": 130.8944608,
+    "powerKw": 150,
     "direction": "none"
   },
   {
-    "name": "Tesla充電スタンド (250kW)",
-    "address": "日本、〒805-0071 福岡県北九州市八幡東区東田４丁目１−１",
+    "name": "EV充電スポット 充電スタンド (150kW)",
+    "address": "日本、〒800-0255 福岡県北九州市小倉南区上葛原２丁目１７−１ 北九州市小倉南区 福岡県",
     "type": "normal",
     "powers": [
-      250
+      150
     ],
-    "lat": 33.874463,
-    "lng": 130.810478,
-    "powerKw": 250,
+    "lat": 33.8391746,
+    "lng": 130.9102959,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -1188,50 +1044,26 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒590-0003 大阪府堺市堺区高須町２丁１−１８",
+    "name": "Tesla Supercharger (250kW)",
+    "address": "日本、〒805-0071 福岡県北九州市八幡東区東田４丁目１−１",
     "type": "normal",
     "powers": [
-      150
+      250
     ],
-    "lat": 34.5893441,
-    "lng": 135.4882538,
-    "powerKw": 150,
+    "lat": 33.874463,
+    "lng": 130.810478,
+    "powerKw": 250,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒599-8272 大阪府堺市中区深井中町３２４２",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.5361055,
-    "lng": 135.4935911,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒593-8304 大阪府堺市西区家原寺町１丁１７−１１",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "2-33 Miyako, ２丁目-１３ 都 小倉北区 北九州市 福岡県 803-0834 日本",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.536741899999996,
-    "lng": 135.4704289,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒599-8271 大阪府堺市中区深井北町３４０１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.5402181,
-    "lng": 135.4912861,
+    "lat": 33.8785963,
+    "lng": 130.84625119999998,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1248,67 +1080,43 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒591-8024 大阪府堺市北区黒土町２３５０−１",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.566162999999996,
-    "lng": 135.4993034,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (90kW)",
-    "address": "日本、〒592-8347 大阪府堺市西区浜寺諏訪森町西１丁",
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒590-0976 大阪府堺市堺区大浜南町３丁２ 大浜南町3丁2番3号 堺市堺区 5900976 大阪府",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.5529089,
-    "lng": 135.4485308,
+    "lat": 34.573864,
+    "lng": 135.459427,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒950-0962 新潟県新潟市中央区出来島２丁目１４−１９",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 37.8981445,
-    "lng": 139.0236876,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒950-0954 新潟県新潟市中央区美咲町１丁目７−３",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 37.894449699999996,
-    "lng": 139.0158325,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒950-0908 新潟県新潟市中央区幸西３丁目４−１",
+    "name": "EV充電スポット Charging Station (90kW)",
+    "address": "日本、〒590-0003 大阪府堺市堺区高須町１丁１−３８",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 37.9107094,
-    "lng": 139.045089,
+    "lat": 34.5894717,
+    "lng": 135.4864546,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
+    "name": "Tesla Supercharger (250kW)",
+    "address": "日本、〒950-0933 新潟県新潟市中央区清五郎３３−１",
+    "type": "normal",
+    "powers": [
+      250
+    ],
+    "lat": 37.8789357,
+    "lng": 139.0606949,
+    "powerKw": 250,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Japan Charging Station (90kW)",
     "address": "日本、〒950-0854 新潟県新潟市東区南紫竹２丁目３−１８",
     "type": "normal",
     "powers": [
@@ -1320,62 +1128,38 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
+    "name": "Nissan 充電スタンド (90kW)",
     "address": "日本、〒950-0965 新潟県新潟市中央区新光町１−７",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 37.9033288,
-    "lng": 139.026291,
+    "lat": 37.9036142,
+    "lng": 139.0260552,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒435-0043 静岡県浜松市中央区宮竹町６６７ Ａｕｄｉ浜松",
+    "name": "Porsche Japan Charging Station (90kW)",
+    "address": "日本、〒950-0961 新潟県新潟市中央区東出来島２−１６",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 34.7194408,
-    "lng": 137.7617961,
-    "powerKw": 150,
+    "lat": 37.9042661,
+    "lng": 139.0291191,
+    "powerKw": 90,
     "direction": "none"
   },
   {
     "name": "EV充電スポット (90kW)",
-    "address": "日本、〒432-8061 静岡県浜松市中央区入野町 静岡県浜松市西区入野町933-1 浜松市中区 JP",
+    "address": "日本、〒435-0043 静岡県浜松市中央区宮竹町 静岡県浜松市東区宮竹町506-2 半田市 JP",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.6989677,
-    "lng": 137.69500779999998,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒435-0016 静岡県浜松市中央区和田町",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.722318099999995,
-    "lng": 137.7708632,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒432-8048 静岡県浜松市中央区森田町",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.695661799999996,
-    "lng": 137.7202494,
+    "lat": 34.7199208,
+    "lng": 137.7613517,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1392,15 +1176,39 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒860-0827 熊本県熊本市中央区世安１丁目１−１３",
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒435-0016 静岡県浜松市中央区和田町 597 Wada-cho, Chuo-ku",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 32.785547699999995,
-    "lng": 130.6993996,
-    "powerKw": 150,
+    "lat": 34.722318099999995,
+    "lng": 137.7708632,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒432-8048 静岡県浜松市中央区森田町５３",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 34.695661799999996,
+    "lng": 137.7202494,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Japan Charging Station (90kW)",
+    "address": "日本、〒432-8061 静岡県浜松市中央区入野町 静岡県浜松市西区入野町933-1 浜松市中区 JP",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 34.6989677,
+    "lng": 137.69500779999998,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -1416,30 +1224,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒860-0072 熊本県熊本市西区花園１丁目６ 熊本県熊本市西区花園1-6-13 熊本市西区 JP",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 32.8106685,
-    "lng": 130.6967922,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "電気自動車充電スタンド (90kW)",
-    "address": "日本、〒862-0963 熊本県熊本市南区出仲間９丁目５−２５",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 32.771714599999996,
-    "lng": 130.7211566,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
     "name": "日産EV充電スタンド (90kW)",
     "address": "日本、〒861-8029 熊本県熊本市東区西原１丁目２−１５",
     "type": "normal",
@@ -1452,6 +1236,42 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒861-8005 熊本県熊本市北区龍田陳内１丁目１ 龍田陳内1-1-1 熊本市北区 8618006 熊本県",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 32.821009,
+    "lng": 130.74648,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
+    "address": "日本、〒860-0072 熊本県熊本市西区花園１丁目６ 熊本県熊本市西区花園1-6-13 熊本市西区 JP",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 32.8106685,
+    "lng": 130.6967922,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Center Charging Station (90kW)",
+    "address": "日本、〒862-0963 熊本県熊本市南区出仲間９丁目５−２５",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 32.771714599999996,
+    "lng": 130.7211566,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
     "name": "EV充電スポット (150kW)",
     "address": "日本、〒252-0236 神奈川県相模原市中央区富士見１丁目６−１",
     "type": "normal",
@@ -1460,18 +1280,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 35.5710274,
     "lng": 139.3768934,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒252-0234 神奈川県相模原市中央区共和３丁目１１−１５",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.560508399999996,
-    "lng": 139.4011438,
     "powerKw": 150,
     "direction": "none"
   },
@@ -1489,18 +1297,6 @@ const CHARGER_V2_DATA = [
   },
   {
     "name": "EV充電スポット (90kW)",
-    "address": "日本、〒252-0331 神奈川県相模原市南区大野台１丁目２−６",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.5585467,
-    "lng": 139.4045079,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (90kW)",
     "address": "日本、〒700-0975 岡山県岡山市北区今１丁目１−２５",
     "type": "normal",
     "powers": [
@@ -1512,74 +1308,26 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒700-0964 岡山県岡山市北区中仙道１丁目１２",
+    "name": "電気自動車充電スタンド (240kW)",
+    "address": "日本、〒700-0971 岡山県岡山市北区野田２丁目１４−２８",
+    "type": "normal",
+    "powers": [
+      240
+    ],
+    "lat": 34.6545268,
+    "lng": 133.9034657,
+    "powerKw": 240,
+    "direction": "none"
+  },
+  {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒700-0964 岡山県岡山市北区中仙道１丁目１２−２６",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 34.649047599999996,
-    "lng": 133.8876329,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "ABB 充電スポット (150kW)",
-    "address": "日本、〒700-0941 岡山県岡山市南区青江６丁目３−１３",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.6285355,
-    "lng": 133.92123139999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒700-0965 岡山県岡山市北区西長瀬",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.648568499999996,
-    "lng": 133.8801483,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒703-8275 岡山県岡山市中区門田屋敷５丁目１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.6565267,
-    "lng": 133.9378812,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒700-0942 岡山県岡山市南区豊成３丁目１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.6277577,
-    "lng": 133.9253949,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット 充電スタンド (90kW)",
-    "address": "日本、〒700-0011 岡山県岡山市北区学南町１丁目６−６",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.6786453,
-    "lng": 133.92141329999998,
+    "lat": 34.6490547,
+    "lng": 133.88760399999998,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1596,39 +1344,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒700-0973 岡山県岡山市南区下中野",
+    "name": "Tesla Supercharger (250kW)",
+    "address": "日本、〒422-8065 静岡県静岡市駿河区宮本町１−２",
     "type": "normal",
     "powers": [
-      90
+      250
     ],
-    "lat": 34.6378902,
-    "lng": 133.9068424,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒422-8042 静岡県静岡市駿河区石田１丁目２−２４",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.9615727,
-    "lng": 138.3988255,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒422-8054 静岡県静岡市駿河区南安倍３丁目６−３０",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.9604585,
-    "lng": 138.3779135,
-    "powerKw": 150,
+    "lat": 34.967369,
+    "lng": 138.381729,
+    "powerKw": 250,
     "direction": "none"
   },
   {
@@ -1656,39 +1380,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒422-8005 静岡県静岡市駿河区池田",
+    "name": "Porsche Japan Charging Station (150kW)",
+    "address": "日本、〒422-8054 静岡県静岡市駿河区南安倍３丁目６−３０",
     "type": "normal",
     "powers": [
-      90
+      150
     ],
-    "lat": 34.9836136,
-    "lng": 138.4174443,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "日本、〒422-8065 静岡県静岡市駿河区宮本町１−２",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 34.967369,
-    "lng": 138.381729,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スタンド (90kW)",
-    "address": "日本、〒422-8047 静岡県静岡市駿河区中村町",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.953162899999995,
-    "lng": 138.3936175,
-    "powerKw": 90,
+    "lat": 34.9604585,
+    "lng": 138.3779135,
+    "powerKw": 150,
     "direction": "none"
   },
   {
@@ -1704,18 +1404,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒273-0047 千葉県船橋市藤原４丁目４−１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.744895299999996,
-    "lng": 139.976398,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
     "name": "EV充電スポット (90kW)",
     "address": "日本、〒273-0001 千葉県船橋市市場５丁目１−１５",
     "type": "normal",
@@ -1724,6 +1412,30 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 35.7045461,
     "lng": 139.99952629999999,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "電気自動車充電スタンド (150kW)",
+    "address": "日本、〒273-0001 千葉県船橋市市場２丁目９−１９",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 35.7052603,
+    "lng": 139.9966695,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒273-0045 千葉県船橋市山手１丁目２−７",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 35.7157586,
+    "lng": 139.9784199,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1752,26 +1464,14 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "Nissan 充電スタンド (150kW)",
-    "address": "日本、〒273-0001 千葉県船橋市市場２丁目１０−５",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.7051722,
-    "lng": 139.9975416,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "e-Mobility Power 充電スタンド (90kW)",
-    "address": "日本、〒273-0045 千葉県船橋市山手１丁目２−７",
+    "name": "EV充電スポット 充電スタンド (90kW)",
+    "address": "日本、〒273-0866 千葉県船橋市夏見台２丁目２ 千葉県船橋市夏見台2-2-60 豊聖第一ビル1階 船橋市 千葉県",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 35.7157586,
-    "lng": 139.9784199,
+    "lat": 35.721114899999996,
+    "lng": 139.9916001,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1800,30 +1500,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒332-0016 埼玉県川口市幸町１丁目４−１５",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.805628299999995,
-    "lng": 139.71692990000003,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒332-0001 埼玉県川口市朝日３丁目４−５",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.8115658,
-    "lng": 139.7350156,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
     "name": "日産EV充電スポット (90kW)",
     "address": "日本、〒332-0017 埼玉県川口市栄町１丁目６",
     "type": "normal",
@@ -1848,38 +1524,26 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "Shindengen 充電スタンド (150kW)",
-    "address": "日本、〒333-0866 埼玉県川口市芝４４３４",
+    "name": "Tesla充電スタンド (250kW)",
+    "address": "日本、〒334-0003 埼玉県川口市坂下町１丁目７",
     "type": "normal",
     "powers": [
-      150
+      250
     ],
-    "lat": 35.842936,
-    "lng": 139.6935179,
-    "powerKw": 150,
+    "lat": 35.832434,
+    "lng": 139.735652,
+    "powerKw": 250,
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒890-0073 鹿児島県鹿児島市宇宿２丁目１８−２５",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 31.541428999999997,
-    "lng": 130.5393245,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒892-0823 鹿児島県鹿児島市住吉町１−５",
+    "name": "Porsche Japan Charging Station (90kW)",
+    "address": "日本、〒332-0001 埼玉県川口市朝日３丁目４−５",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 31.5921966,
-    "lng": 130.5608098,
+    "lat": 35.8115658,
+    "lng": 139.7350156,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1896,27 +1560,27 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒890-0062 鹿児島県鹿児島市与次郎１丁目１１−１",
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒892-0823 鹿児島県鹿児島市住吉町１−５",
     "type": "normal",
     "powers": [
       90
     ],
-    "lat": 31.570736699999998,
-    "lng": 130.5641258,
+    "lat": 31.5921966,
+    "lng": 130.5608098,
     "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒890-0062 鹿児島県鹿児島市与次郎１丁目６−１",
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒890-0073 鹿児島県鹿児島市宇宿２丁目１９−３",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 31.571017400000002,
-    "lng": 130.5609996,
-    "powerKw": 150,
+    "lat": 31.541195799999997,
+    "lng": 130.5386288,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -1926,8 +1590,32 @@ const CHARGER_V2_DATA = [
     "powers": [
       90
     ],
-    "lat": 31.597093800000003,
-    "lng": 130.54017059999998,
+    "lat": 31.597113600000004,
+    "lng": 130.5401305,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "PowerX 充電スタンド (150kW)",
+    "address": "日本、〒890-0072 鹿児島県鹿児島市新栄町８−７",
+    "type": "normal",
+    "powers": [
+      150
+    ],
+    "lat": 31.5471667,
+    "lng": 130.5450976,
+    "powerKw": 150,
+    "direction": "none"
+  },
+  {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒890-0062 鹿児島県鹿児島市与次郎１丁目１１−１",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 31.570737599999998,
+    "lng": 130.56414949999998,
     "powerKw": 90,
     "direction": "none"
   },
@@ -1944,30 +1632,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒192-0045 東京都八王子市大和田町２丁目２２−１６",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.6659104,
-    "lng": 139.35821230000002,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒192-0032 東京都八王子市石川町",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 35.6770236,
-    "lng": 139.37074429999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
     "name": "ENEOS EV充電スタンド (90kW)",
     "address": "日本、〒193-0934 東京都八王子市小比企町３５００−２",
     "type": "normal",
@@ -1976,18 +1640,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 35.6336325,
     "lng": 139.3215512,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産 充電スタンド (90kW)",
-    "address": "日本、〒192-0917 東京都八王子市西片倉３丁目２０−４",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 35.6350023,
-    "lng": 139.3263158,
     "powerKw": 90,
     "direction": "none"
   },
@@ -2028,30 +1680,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒670-0058 兵庫県姫路市車崎１丁目３−１２",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.8366294,
-    "lng": 134.6752579,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (180kW)",
-    "address": "日本、〒670-0996 兵庫県姫路市土山７丁目６−１５",
-    "type": "normal",
-    "powers": [
-      180
-    ],
-    "lat": 34.8359352,
-    "lng": 134.6679976,
-    "powerKw": 180,
-    "direction": "none"
-  },
-  {
     "name": "EV充電スポット (90kW)",
     "address": "日本、〒670-0893 兵庫県姫路市北平野２丁目９−８",
     "type": "normal",
@@ -2060,30 +1688,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 34.860907999999995,
     "lng": 134.69448889999998,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "日産EV充電スポット (90kW)",
-    "address": "日本、〒670-0061 兵庫県姫路市西今宿３丁目１",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.839926600000005,
-    "lng": 134.6631827,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒671-0253 兵庫県姫路市花田町一本松３−２",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.822914499999996,
-    "lng": 134.7282413,
     "powerKw": 90,
     "direction": "none"
   },
@@ -2101,6 +1705,30 @@ const CHARGER_V2_DATA = [
   },
   {
     "name": "EV充電スポット (90kW)",
+    "address": "日本、〒671-0253 兵庫県姫路市花田町一本松３−２",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 34.822914499999996,
+    "lng": 134.7282413,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Japan Charging Station (90kW)",
+    "address": "日本、〒670-0058 兵庫県姫路市車崎１丁目３−１２",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 34.8366086,
+    "lng": 134.6752645,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Porsche Japan Charging Station (90kW)",
     "address": "日本、〒321-0933 栃木県宇都宮市簗瀬町１５９４−１",
     "type": "normal",
     "powers": [
@@ -2112,26 +1740,62 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒321-0984 栃木県宇都宮市御幸町８４",
+    "name": "EV充電スポット 充電スタンド (90kW)",
+    "address": "日本、〒320-0834 栃木県宇都宮市陽南１丁目１−１７ 宇都宮市 栃木県",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 36.5780075,
-    "lng": 139.91847769999998,
-    "powerKw": 150,
+    "lat": 36.5381569,
+    "lng": 139.88046599999998,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒791-8016 愛媛県松山市久万ノ台１２５−１",
+    "name": "FLASH 充電スタンド (240kW)",
+    "address": "日本、〒320-0066 栃木県宇都宮市駒生２丁目１９−５",
+    "type": "normal",
+    "powers": [
+      240
+    ],
+    "lat": 36.576557799999996,
+    "lng": 139.8496891,
+    "powerKw": 240,
+    "direction": "none"
+  },
+  {
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒320-0851 栃木県宇都宮市鶴田町１４２１−３",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 36.5490973,
+    "lng": 139.8532956,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "E-mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒320-0821 栃木県宇都宮市一条１丁目４−５",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 36.5530528,
+    "lng": 139.88019549999999,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "トヨタEV充電スポット 充電スタンド (150kW)",
+    "address": "日本、〒320-0851 栃木県宇都宮市鶴田町１５１ 宇都宮市 栃木県",
     "type": "normal",
     "powers": [
       150
     ],
-    "lat": 33.8567269,
-    "lng": 132.7481876,
+    "lat": 36.5451358,
+    "lng": 139.8505251,
     "powerKw": 150,
     "direction": "none"
   },
@@ -2149,6 +1813,18 @@ const CHARGER_V2_DATA = [
   },
   {
     "name": "EV充電スタンド (90kW)",
+    "address": "日本、〒790-0951 愛媛県松山市天山１丁目１５",
+    "type": "normal",
+    "powers": [
+      90
+    ],
+    "lat": 33.8240699,
+    "lng": 132.7790394,
+    "powerKw": 90,
+    "direction": "none"
+  },
+  {
+    "name": "Nissan 充電スタンド (90kW)",
     "address": "日本、〒790-0921 愛媛県松山市福音寺町２６１",
     "type": "normal",
     "powers": [
@@ -2172,18 +1848,6 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒791-1114 愛媛県松山市井門町３８５−２",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 33.7994006,
-    "lng": 132.78506190000002,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
     "name": "EV充電スポット (150kW)",
     "address": "日本、〒556-0016 大阪府東大阪市元町２丁目２−５０ 東大阪市 JP",
     "type": "normal",
@@ -2196,15 +1860,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV充電スポット (150kW)",
-    "address": "日本、〒578-0944 大阪府東大阪市若江西新町１丁目２−７",
+    "name": "FLASH 充電スタンド (240kW)",
+    "address": "日本、〒577-0066 大阪府東大阪市高井田本通４丁目２−５",
     "type": "normal",
     "powers": [
-      150
+      240
     ],
-    "lat": 34.661877,
-    "lng": 135.59776499999998,
-    "powerKw": 150,
+    "lat": 34.673669,
+    "lng": 135.5674984,
+    "powerKw": 240,
     "direction": "none"
   },
   {
@@ -2216,54 +1880,6 @@ const CHARGER_V2_DATA = [
     ],
     "lat": 34.6797836,
     "lng": 135.59072799999998,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (90kW)",
-    "address": "日本、〒579-8004 大阪府東大阪市布市町３丁目１１−３９",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.6956001,
-    "lng": 135.637586,
-    "powerKw": 90,
-    "direction": "none"
-  },
-  {
-    "name": "トヨタEV充電スポット (150kW)",
-    "address": "日本、〒577-0004 大阪府東大阪市稲田新町３丁目２−６５",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.689388799999996,
-    "lng": 135.5930181,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スタンド (150kW)",
-    "address": "日本、〒663-8113 兵庫県西宮市甲子園口６丁目１３−２２",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 34.73540330000001,
-    "lng": 135.3638825,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "EV充電スポット (90kW)",
-    "address": "日本、〒663-8242 兵庫県西宮市津門飯田町３−３８",
-    "type": "normal",
-    "powers": [
-      90
-    ],
-    "lat": 34.7361083,
-    "lng": 135.3597871,
     "powerKw": 90,
     "direction": "none"
   },
@@ -2304,15 +1920,15 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "e-Mobility Power 充電スタンド (150kW)",
-    "address": "日本、〒662-0932 兵庫県西宮市泉町１−１−５",
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒663-8242 兵庫県西宮市津門飯田町３−３８",
     "type": "normal",
     "powers": [
-      150
+      90
     ],
-    "lat": 34.7265629,
-    "lng": 135.3352052,
-    "powerKw": 150,
+    "lat": 34.7361083,
+    "lng": 135.3597871,
+    "powerKw": 90,
     "direction": "none"
   },
   {
@@ -2328,27 +1944,27 @@ const CHARGER_V2_DATA = [
     "direction": "none"
   },
   {
-    "name": "EV Connect Charging Station (180kW)",
-    "address": "52530 US-97, La Pine, OR 97739 アメリカ合衆国",
+    "name": "e-Mobility Power 充電スタンド (90kW)",
+    "address": "日本、〒662-0932 兵庫県西宮市泉町１−１−５",
     "type": "normal",
     "powers": [
-      180
+      90
     ],
-    "lat": 43.708369499999996,
-    "lng": -121.4738788,
-    "powerKw": 180,
+    "lat": 34.7265629,
+    "lng": 135.3352052,
+    "powerKw": 90,
     "direction": "none"
   },
   {
-    "name": "EVCS Charging Station (175kW)",
-    "address": "483 SW 5th St St, Madras, OR 97741 アメリカ合衆国",
+    "name": "e-Mobility Power 充電スタンド (100kW)",
+    "address": "日本、〒663-8171 兵庫県西宮市甲子園一番町２ 甲子園一番町2―12 西宮市 6638171 兵庫県",
     "type": "normal",
     "powers": [
-      175
+      100
     ],
-    "lat": 44.62885620000001,
-    "lng": -121.1290044,
-    "powerKw": 175,
+    "lat": 34.73227,
+    "lng": 135.37612,
+    "powerKw": 100,
     "direction": "none"
   },
   {
@@ -2361,438 +1977,6 @@ const CHARGER_V2_DATA = [
     "lat": 45.84137380000001,
     "lng": -119.68344739999999,
     "powerKw": 175,
-    "direction": "none"
-  },
-  {
-    "name": "EVCS Charging Station (175kW)",
-    "address": "607 Columbia St, Hood River, OR 97031 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      175
-    ],
-    "lat": 45.710301099999995,
-    "lng": -121.5166195,
-    "powerKw": 175,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "20120 Pinebrook Blvd, Bend, OR 97702 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 44.022560999999996,
-    "lng": -121.31674499999998,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Rivian Adventure Network (300kW)",
-    "address": "19860 7th St, Bend, OR 97703 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      300
-    ],
-    "lat": 44.1472749,
-    "lng": -121.33143140000001,
-    "powerKw": 300,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "3025 Lancaster Dr NE, Salem, OR 97305 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 44.9655019,
-    "lng": -122.9853072,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "77522 OR-207, Hermiston, OR 97838 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 45.7870826,
-    "lng": -119.32209929999998,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "80 NE Cedar St, Madras, OR 97741 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 44.6442457,
-    "lng": -121.12885279999999,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Rivian Adventure Network (300kW)",
-    "address": "1400 W 6th St, The Dalles, OR 97058 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      300
-    ],
-    "lat": 45.60759300000001,
-    "lng": -121.20484499999999,
-    "powerKw": 300,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "40 Washington St W, Huntington, OR 97907 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 44.351245899999995,
-    "lng": -117.2684351,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Pilot EV Charging Station (350kW)",
-    "address": "109450 US-97, Chemult, OR 97731 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 43.215758699999995,
-    "lng": -121.7830671,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Rivian Adventure Network (300kW)",
-    "address": "215 NW Cherry Ln, Madras, OR 97741 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      300
-    ],
-    "lat": 44.664265,
-    "lng": -121.1388335,
-    "powerKw": 300,
-    "direction": "none"
-  },
-  {
-    "name": "EVgo Charging Station (350kW)",
-    "address": "800 John Long Rd, Oakland, OR 97462 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 43.53914470000001,
-    "lng": -123.28816289999997,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "2700 Wasco St, Hood River, OR 97031 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 45.7116559,
-    "lng": -121.5399624,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (325kW)",
-    "address": "US-95 #909, Jordan Valley, OR 97910 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      325
-    ],
-    "lat": 42.97473900000001,
-    "lng": -117.057574,
-    "powerKw": 325,
-    "direction": "none"
-  },
-  {
-    "name": "Loves Charging Station (200kW)",
-    "address": "115 Harrison Ave, Buena Vista, CO 81211 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      200
-    ],
-    "lat": 38.8505429,
-    "lng": -106.1395635,
-    "powerKw": 200,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (150kW)",
-    "address": "6250 US Hwy 285, Poncha Springs, CO 81242 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 38.511461,
-    "lng": -106.076183,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "Rivian Adventure Network - Rivian Only (300kW)",
-    "address": "232 G St, Salida, CO 81201 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      300
-    ],
-    "lat": 38.5365239,
-    "lng": -105.99449759999999,
-    "powerKw": 300,
-    "direction": "none"
-  },
-  {
-    "name": "ChargePoint Charging Station (200kW)",
-    "address": "144A Co Rd 105, Salida, CO 81201 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      200
-    ],
-    "lat": 38.523565999999995,
-    "lng": -105.98391799999999,
-    "powerKw": 200,
-    "direction": "none"
-  },
-  {
-    "name": "ChargePoint Charging Station (200kW)",
-    "address": "202 E Tomichi Ave, Gunnison, CO 81230 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      200
-    ],
-    "lat": 38.544888,
-    "lng": -106.9251,
-    "powerKw": 200,
-    "direction": "none"
-  },
-  {
-    "name": "ChargePoint Charging Station (200kW)",
-    "address": "901 Main St, Fairplay, CO 80440 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      200
-    ],
-    "lat": 39.221542,
-    "lng": -105.997163,
-    "powerKw": 200,
-    "direction": "none"
-  },
-  {
-    "name": "Pilot EV Charging Station (350kW)",
-    "address": "2115 S Hwy 395, Stanfield, OR 97875 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 45.766349399999996,
-    "lng": -119.20515180000001,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "Blink Charging Station (180kW)",
-    "address": "3100 Ryan Dr SE, Salem, OR 97301 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      180
-    ],
-    "lat": 44.919429699999995,
-    "lng": -122.99803779999999,
-    "powerKw": 180,
-    "direction": "none"
-  },
-  {
-    "name": "PowerPump Charging Station (180kW)",
-    "address": "615 State St, Lyle, WA 98635 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      180
-    ],
-    "lat": 45.6932968,
-    "lng": -121.28337669999999,
-    "powerKw": 180,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "Tesla Store, 2755 Mission St SE, Salem, OR 97301 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 44.9212455,
-    "lng": -123.0065365,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "SpringHill Suites Marriott, 551 SW Industrial Way, Bend, OR 97702 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 44.049444,
-    "lng": -121.3155656,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Electrify America Charging Station (350kW)",
-    "address": "11619 Island Ave, Island City, OR 97850 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      350
-    ],
-    "lat": 45.336580399999995,
-    "lng": -118.05942239999997,
-    "powerKw": 350,
-    "direction": "none"
-  },
-  {
-    "name": "ChargePoint Charging Station (125kW)",
-    "address": "20350 Empire Ave, Bend, OR 97703 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      125
-    ],
-    "lat": 44.091792999999996,
-    "lng": -121.3064,
-    "powerKw": 125,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (150kW)",
-    "address": "1 Sunridge Ln, Baker City, OR 97814 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 44.782882,
-    "lng": -117.81230599999998,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "Anchor Way #504, Hood River, OR 97031 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 45.713865,
-    "lng": -121.515862,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "SW Odem Medo Rd #1565, Redmond, OR 97756 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 44.252773999999995,
-    "lng": -121.18570599999998,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "2249 Cascade Ave, Hood River, OR 97031 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 45.7096109,
-    "lng": -121.53459659999999,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (150kW)",
-    "address": "46510 Wildhorse Blvd, Pendleton, OR 97801 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 45.64655,
-    "lng": -118.68198,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (150kW)",
-    "address": "61535 S Hwy 97, Bend, OR 97702 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 44.03563,
-    "lng": -121.308473,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "3790 Center St NE, Salem, OR 97301 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 44.938942999999995,
-    "lng": -122.98790899999999,
-    "powerKw": 250,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (150kW)",
-    "address": "2114 W 6th St, The Dalles, OR 97058 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      150
-    ],
-    "lat": 45.611940999999995,
-    "lng": -121.208249,
-    "powerKw": 150,
-    "direction": "none"
-  },
-  {
-    "name": "OpConnect Charging Station (120kW)",
-    "address": "104 Mill St, Grass Valley, OR 97039 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      120
-    ],
-    "lat": 45.3607221,
-    "lng": -120.7849393,
-    "powerKw": 120,
-    "direction": "none"
-  },
-  {
-    "name": "Tesla Supercharger (250kW)",
-    "address": "625 N Arrowleaf Trail, Sisters, OR 97759 アメリカ合衆国",
-    "type": "normal",
-    "powers": [
-      250
-    ],
-    "lat": 44.296203999999996,
-    "lng": -121.5613,
-    "powerKw": 250,
     "direction": "none"
   }
 ];
