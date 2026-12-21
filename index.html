@@ -159,9 +159,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.28<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.29<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
-            <span style="color:var(--muted); font-size:10px;">更新: 2026-09-05</span>
+            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-21</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
         </div>
         <div id="db-status" style="margin-top: 4px;"></div>
@@ -334,6 +334,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             <div class="stat"><div class="lbl">平均気温</div><div class="val" id="r-temp">--℃</div></div>
             <div class="stat"><div class="lbl">総合電費</div><div class="val" id="r-eff">--</div></div>
         </div>
+        <div id="waypoint-soc" style="margin-top:10px;"></div>
         <div id="gmaps-share-row" style="margin-top:12px;"></div>
         <div id="stop-list" style="margin-top:8px"></div>
     </div>
@@ -1153,10 +1154,10 @@ function displaySOC(kwhVal) {
 
 // ★ 引数を1つのparamsオブジェクトに集約（エラー防止）
 async function runSimulation(segments, elevations, params, onProgress) {
-    const { batteryKwh, startSocPct, thresholdSocPct, tripDate, startHour, waypointIndexes, isUpboundLegs, allChargerWps, expertMode, cityEff, hwyEff, hwySpeed = 100, manualTemp, altCorrection, preconTempThreshold = 15, preconDest = false, strategyMinKw = 0, strategyBoost15 = false, strategyRest = false, restIntervalMin = 90, strategyQuickChg = false, routeChargerList = null, targetArrivalSocPct = thresholdSocPct, originName = '出発地', destName = '目的地' } = params;
+    const { batteryKwh, startSocPct, thresholdSocPct, tripDate, startHour, waypointIndexes, isUpboundLegs, allChargerWps, expertMode, cityEff, hwyEff, hwySpeed = 100, manualTemp, altCorrection, preconTempThreshold = 15, preconDest = false, strategyMinKw = 0, strategyBoost15 = false, strategyRest = false, restIntervalMin = 90, strategyQuickChg = false, routeChargerList = null, targetArrivalSocPct = thresholdSocPct, originName = '出発地', destName = '目的地', waypointNames = [] } = params;
     const minKw = strategyMinKw;
     let socKwh = actualEnergy(startSocPct), km = 0, time = 0;
-    const profile = [], stops = [], simLog = [];
+    const profile = [], stops = [], simLog = [], waypointPasses = [];
     simLog.push({ km: 0, name: originName, soc: startSocPct, action: 'depart' });
     let lastChargeKm = -999, lastWeatherKm = -999, curBaseTemp = 15, lastWeatherElev = 0;
     let lastLocalTemp = 15;
@@ -1208,7 +1209,14 @@ async function runSimulation(segments, elevations, params, onProgress) {
         // 経由地を通過したらレグを進める（これで往復時の上り下りが動的に切り替わります）
         if (waypointIndexes.includes(i)) {
             currentLegIdx++;
-            
+            // ユーザー入力の経由地（先頭から順に並ぶ）は到着時点の予測SOCを記録
+            const _wpIdx = waypointIndexes.indexOf(i);
+            if (_wpIdx < waypointNames.length) {
+                const _wpSoc = displaySOC(socKwh);
+                waypointPasses.push({ name: waypointNames[_wpIdx], km, time, soc: _wpSoc });
+                simLog.push({ km: Math.round(km), name: waypointNames[_wpIdx], soc: Math.round(_wpSoc), action: 'waypoint' });
+            }
+
             // 経由地に追加された充電器とのGPSマッチング
             // origLat/origLng: forceChg経由のSA/PAはDB実座標で照合（スナップ座標はルート再計算後にズレる）
             const hit = allChargerWps.find(c => haversine(c.origLat ?? c.lat, c.origLng ?? c.lng, s.lat, s.lng) < 2.0);
@@ -1592,7 +1600,7 @@ async function runSimulation(segments, elevations, params, onProgress) {
     const avgTemp = tempCount > 0 ? tempSum / tempCount : 15;
     const _arrivalSoc = isDead ? 0 : Math.round(displaySOC(socKwh));
     simLog.push({ km: Math.round(totalKm), name: destName, soc: _arrivalSoc, action: isDead ? 'dead' : 'arrive' });
-    return { profile, stops, simLog, arrivalSoc: isDead ? 0 : displaySOC(socKwh), eta: time, isDead, deadKm: km, deadLocation, warningLocation, warningKm, avgTemp, totalKm, hwyKm, startSocPct };
+    return { profile, stops, simLog, waypointPasses, waypointNames, startHour, arrivalSoc: isDead ? 0 : displaySOC(socKwh), eta: time, isDead, deadKm: km, deadLocation, warningLocation, warningKm, avgTemp, totalKm, hwyKm, startSocPct };
 }
 
 function showLoading(msg, sub) {
@@ -1913,6 +1921,7 @@ async function onCalculate() {
                 tripDate: document.getElementById('trip-date').value,
                 startHour: parseInt(document.getElementById('start-time').value.split(':')[0]) + (parseInt(document.getElementById('start-time').value.split(':')[1]) / 60),
                 waypointIndexes,
+                waypointNames: waypointVals,
                 isUpboundLegs,
                 allChargerWps: [...userWaypoints, ...autoChargers],
                 expertMode: document.getElementById('expert-mode').checked,
@@ -2166,6 +2175,41 @@ function renderUI() {
         document.getElementById('dead-alert').style.display = 'none';
     }
 
+    // 経由地ごとの予測SOC
+    { const el = document.getElementById('waypoint-soc');
+      const names = currentSim.waypointNames || [];
+      if (names.length === 0) { el.innerHTML = ''; }
+      else {
+        const passes = currentSim.waypointPasses || [];
+        const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const clock = mins => {
+            const t = Math.round((currentSim.startHour || 0) * 60 + mins) % 1440;
+            return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+        };
+        const socColor = s => s < 10 ? '#ef4444' : s < 20 ? '#f97316' : 'var(--text)';
+        const row = (icon, name, km, mins, soc, dim) => `
+            <div style="display:flex; align-items:center; gap:8px; padding:6px 0; border-top:1px solid var(--border); ${dim ? 'opacity:0.6;' : ''}">
+                <span style="width:18px; text-align:center;">${icon}</span>
+                <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; color:var(--text);">${esc(name)}</span>
+                <span style="font-size:11px; color:var(--muted); white-space:nowrap;">${km != null ? Math.round(km) + 'km' : ''}${mins != null ? ' · ' + clock(mins) : ''}</span>
+                <span style="font-size:14px; font-weight:700; min-width:42px; text-align:right; color:${soc == null ? 'var(--muted)' : socColor(soc)};">${soc == null ? '—' : Math.round(soc) + '%'}</span>
+            </div>`;
+        let html = row('🚀', '出発', 0, 0, currentSim.startSocPct, true);
+        names.forEach((n, i) => {
+            const p = passes[i];
+            html += p ? row('📍', n, p.km, p.time, p.soc) : row('📍', n + '（到達不可）', null, null, null);
+        });
+        html += currentSim.isDead
+            ? row('💀', '電欠', currentSim.deadKm, null, 0)
+            : row('🏁', '到着', currentSim.totalKm, currentSim.eta, currentSim.arrivalSoc, true);
+        el.innerHTML = `
+            <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:8px 12px 4px;">
+                <div style="font-size:11px; color:var(--muted); font-weight:600; padding-bottom:4px;">📍 経由地ごとの予測SOC（到着時点）</div>
+                ${html}
+            </div>`;
+      }
+    }
+
     const list = document.getElementById('stop-list'); list.innerHTML = '';
     const chgPresets = [5, 10, 15, 20, 25, 30, 45, 60];
     currentSim.stops.forEach((st, idx) => {
@@ -2273,6 +2317,8 @@ function renderUI() {
             return `<tr style="opacity:0.65"><td style="color:#64748b">${e.km}km</td><td>🏁到着</td><td colspan="4" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name}</td><td style="color:#64748b">SOC ${e.soc}%</td></tr>`;
           } else if (e.action === 'dead') {
             return `<tr style="opacity:0.65"><td style="color:#ef4444">${e.km}km</td><td>💀電欠</td><td colspan="4" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name}</td><td style="color:#ef4444">SOC 0%</td></tr>`;
+          } else if (e.action === 'waypoint') {
+            return `<tr style="opacity:0.8"><td style="color:#64748b">${e.km}km</td><td>📍経由</td><td colspan="4" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.name}</td><td style="color:#64748b">SOC ${e.soc}%</td></tr>`;
           } else if (e.action === 'ferry') {
             return `<tr style="opacity:0.75"><td style="color:#38bdf8">${e.km}km</td><td>⛴乗船</td><td colspan="5" style="color:#38bdf8;">フェリー乗船中（消費なし）</td></tr>`;
           } else if (e.action === 'stop') {
@@ -2287,6 +2333,7 @@ function renderUI() {
             if (e.action === 'depart') return `0km\t出発\t${e.name}\t\t\t\tSOC ${e.soc}%`;
             if (e.action === 'arrive') return `${e.km}km\t到着\t${e.name}\t\t\t\tSOC ${e.soc}%`;
             if (e.action === 'dead')   return `${e.km}km\t電欠\t${e.name}\t\t\t\tSOC 0%`;
+            if (e.action === 'waypoint') return `${e.km}km\t経由\t${e.name}\t\t\t\tSOC ${e.soc}%`;
             if (e.action === 'ferry')  return `${e.km}km\tフェリー乗船\t\t\t消費なし`;
             if (e.action === 'stop')   return `${e.km}km\t停\t${e.name}\t${e.kw}kW\t${e.socBefore}→${e.socAfter}%\t${e.duration}分\t[${e.trigger}]`;
             return `${e.km}km\tスキ\t${e.name}\t${e.kw}kW\t${e.soc}%\t-\t[${e.reason}]`;
@@ -3240,7 +3287,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.28', PAD, y + 22);
+    ctx.fillText('v2.5.29', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3495,6 +3542,12 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.29</span><span class="cl-date">2026-12-21</span>
+        <ul class="cl-items">
+          <li>【経由地ごとの予測SOCを表示】結果エリアに「出発→各経由地→到着」の予測SOC・距離・到着時刻を一覧表示。SOC20%未満はオレンジ、10%未満は赤で強調。電欠で届かない経由地は「到達不可」と表示。シミュレーションログにも経由地の行を追加</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.28</span><span class="cl-date">2026-12-19</span>
         <ul class="cl-items">
