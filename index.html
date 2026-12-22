@@ -159,9 +159,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.29<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.30<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
-            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-21</span>
+            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-22</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
         </div>
         <div id="db-status" style="margin-top: 4px;"></div>
@@ -892,7 +892,9 @@ function calcChargingCost(stop, batteryKwh) {
     const auth = getAuthNetwork(stop.charger.name, stop.charger.powerKw, stop.charger.type);
     const kWhAdded = stop.kwhAdded != null ? stop.kwhAdded : Math.max(0, (stop.socAfter - stop.socBefore) / 100 * batteryKwh);
     if (auth === 'FLASH') {
-        return { yen: Math.round(kWhAdded * 44), detail: `${kWhAdded.toFixed(1)}kWh×¥44` };
+        // 従量課金は充電器側の出力量なので、電池に入った量を充電効率で割り戻す
+        const kWhBilled = kWhAdded / DC_CHG_EFF;
+        return { yen: Math.round(kWhBilled * 44), detail: `${kWhBilled.toFixed(1)}kWh×¥44` };
     }
     if (auth === 'TEEMO') {
         const kw = parseInt(stop.charger.powerKw) || 50;
@@ -915,6 +917,21 @@ function extractCityName(address) {
     const m = clean.match(/([^\x00-\x7F]{1,4}[都道府県])([^\x00-\x7F]{1,6}[市区])/);
     if (m) return m[1] + m[2];
     return clean.slice(0, 8);
+}
+
+// 経由地の入力文字列を表示用に短縮 例: "日本、東京都日野市日野台３丁目１−１" → "日野市日野台"
+function shortPlaceName(s) {
+    let t = String(s || '').trim();
+    if (/、日本$/.test(t)) return t.split('、')[0];
+    t = t.replace(/^日本[、,]\s*/, '').replace(/〒?\s*\d{3}-\d{4}\s*/, '').trim();
+    const named = t.match(/[0-9０-９][0-9０-９−\-ー－]*\s+([^\s0-9０-９].*)$/);
+    if (named) return named[1].trim();
+    const m = t.match(/^(?:東京都|北海道|(?:京都|大阪)府|[^\x00-\x7F]{2,3}県)(.+)$/);
+    if (m) {
+        const rest = m[1].split(/[一二三四五六七八九十]+丁目|[0-9０-９]/)[0].trim();
+        if (rest) return rest;
+    }
+    return t;
 }
 
 // step.instructions（Google Maps JS SDK）から高速道路名を抽出
@@ -982,7 +999,9 @@ function getVehicleAcceptanceKw(soc) {
     // ・60〜80%帯: 27℃夜間timelapse（新電元150kW, 30%→87%）で60%=120kW/70%=100kW/80%=83kW実測。
     //   ただし高温電池（高速走行後）では同帯が大幅低下するため、折衷値として70%=90kW/80%=75kWに設定
     // ・80%超: トヨタ公式充電カーブで「80%超から抑制」と明記、85%=60kW/90%=52kWで傾きを反映
-    const curve = [[0,115],[10,115],[20,135],[30,140],[40,130],[50,110],[60,90],[70,90],[80,75],[85,60],[90,52],[100,45]];
+    // ・0〜60%帯: 2026-12-22 新電元150kW・5℃・プレコン後の許容受電電力実測で引き上げ
+    //   （10%=126.5, 17%=145.2ピーク, 20%=143.4, 36%=139.6, 40%=135.8, 46%=129.0, 61%=107.5, 71%=88.2）
+    const curve = [[0,115],[10,126],[17,145],[20,143],[30,142],[40,136],[50,123],[60,108],[70,90],[80,75],[85,60],[90,52],[100,45]];
     for (let i=0; i<curve.length-1; i++) {
         if (soc >= curve[i][0] && soc < curve[i+1][0]) {
             const ratio = (soc - curve[i][0]) / (curve[i+1][0] - curve[i][0]);
@@ -993,9 +1012,10 @@ function getVehicleAcceptanceKw(soc) {
 }
 
 // 実測バッテリー電圧カーブ (BZ4X) ※車内ディスプレイ実測値
-// 23%→368V(t=0:03, 29A≒OCV), 30%→395V(t=2:44, 349A), 87%→442V(t=29:00, 158A)
+// 充電電流が流れている状態の電圧（電流制限の計算に使う）
+// 30%→395V(349A), 87%→442V(158A) / 2026-12-22: 6%→374V, 8%→382V, 24%→393V, 47%→401V, 61%→416V（200〜320A）
 function getBatteryVoltage(soc) {
-    const curve = [[0, 355], [23, 368], [30, 395], [52, 409], [72, 426], [87, 442], [100, 450]];
+    const curve = [[0, 368], [8, 382], [24, 393], [30, 395], [47, 401], [61, 416], [72, 426], [87, 442], [100, 450]];
     for (let i = 0; i < curve.length - 1; i++) {
         if (soc >= curve[i][0] && soc <= curve[i+1][0]) {
             const r = (soc - curve[i][0]) / (curve[i+1][0] - curve[i][0]);
@@ -1004,6 +1024,9 @@ function getBatteryVoltage(soc) {
     }
     return 440;
 }
+
+// 急速充電の充電器出力→SOC増加の効率（2026-12-22 積算kWh実測: 6→61%で97%、47→61%でほぼ100%。ケーブル等のロス込み）
+const DC_CHG_EFF = 0.97;
 
 function calculateCharging(startSoc, durationMins, chargerInfo, rampInfo = null) {
     const batteryKwh = 74.69;
@@ -1032,6 +1055,11 @@ function calculateCharging(startSoc, durationMins, chargerInfo, rampInfo = null)
             vehicleMax *= Math.min(1, rampStartRatio + (1 - rampStartRatio) * t / rampMin);
         }
         let chargerMax = maxKw;
+        if (!isFlash && maxKw >= 150 && t < 15) {
+            // 150kW機の最初の15分は350A上限（3STEP Power Boost）。5℃では320Aで頭打ちだった（2026-12-22実測）
+            const cold = rampInfo && rampInfo.temp <= 10;
+            chargerMax = Math.min(chargerMax, getBatteryVoltage(currentSoc) * (cold ? 320 : 350) / 1000);
+        }
         if (!isFlash && maxKw > 90) {
             // 充電開始15分後、200A相当の電流制限が一時的に発動（実測: 30℃timelapseでSOC54%・受電可能102kWに対し
             // 実電力93.7kWまで頭打ち）。SOCが上がりカーブ自体が200A相当を下回ると見えなくなる自己解消型の制限
@@ -1040,7 +1068,7 @@ function calculateCharging(startSoc, durationMins, chargerInfo, rampInfo = null)
             // 30℃timelapse実測でSOC82%まで上記200A制限以外の制限なくカーブどおり受電できていたため、時間ではなくSOCで判定
             if (currentSoc >= 85) chargerMax = Math.min(chargerMax, getBatteryVoltage(currentSoc) * 160 / 1000);
         }
-        currentSoc += (Math.min(vehicleMax, chargerMax) / 60) / batteryKwh * 100;
+        currentSoc += (Math.min(vehicleMax, chargerMax) * DC_CHG_EFF / 60) / batteryKwh * 100;
     }
     return Math.min(100, currentSoc);
 }
@@ -1921,7 +1949,7 @@ async function onCalculate() {
                 tripDate: document.getElementById('trip-date').value,
                 startHour: parseInt(document.getElementById('start-time').value.split(':')[0]) + (parseInt(document.getElementById('start-time').value.split(':')[1]) / 60),
                 waypointIndexes,
-                waypointNames: waypointVals,
+                waypointNames: waypointVals.map(shortPlaceName),
                 isUpboundLegs,
                 allChargerWps: [...userWaypoints, ...autoChargers],
                 expertMode: document.getElementById('expert-mode').checked,
@@ -3287,7 +3315,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.29', PAD, y + 22);
+    ctx.fillText('v2.5.30', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3542,6 +3570,15 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.30</span><span class="cl-date">2026-12-22</span>
+        <ul class="cl-items">
+          <li>【充電モデルを5℃・プレコン実測で再調整】新電元150kW機で6%→73%（30分）の実測に合わせて、車両の受電カーブの0〜60%帯を引き上げ（17%で145kWのピーク、40%で136kW、60%で108kW）。充電中の電池電圧カーブも実測値で更新</li>
+          <li>【充電ロスを反映】充電器の出力のうち電池に入るのは約97%として計算（充電器の積算kWh実測から）。FLASHの従量料金は充電器側のkWhで計算</li>
+          <li>【150kW機の最初の15分を電流上限で制限】350A（気温10℃以下は320A）を上限に。15分後の200A制限は従来どおり</li>
+          <li>【経由地名を短縮表示】「日本、東京都日野市日野台３丁目１−１」→「日野市日野台」のように、国名・都道府県・番地を省いて表示</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.29</span><span class="cl-date">2026-12-21</span>
         <ul class="cl-items">
