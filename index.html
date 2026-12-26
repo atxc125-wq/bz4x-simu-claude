@@ -208,10 +208,6 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             <div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="target-arrival-soc-enabled" style="margin:0;width:14px;height:14px;">目標到着SOC (%)</label><input type="number" id="target-arrival-soc" value="5" min="0" max="80" style="opacity:0.4;pointer-events:none;" disabled></div>
             <div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="strategy-rest" style="margin:0;width:14px;height:14px;" onchange="const i=document.getElementById('rest-interval');i.disabled=!this.checked;i.style.opacity=this.checked?'1':'0.4';i.style.pointerEvents=this.checked?'auto':'none';">X分おき休憩</label><input type="number" id="rest-interval" min="30" max="180" step="15" value="120" disabled style="opacity:0.4;pointer-events:none;"></div>
         </div>
-        <label style="cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); margin-top:6px;" title="普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（2026-12実測）">
-            <input type="checkbox" id="ac-fresh" style="width:auto; margin:0;">
-            🔌 普通充電直後に出発（表示より+2.5kWh）
-        </label>
         <div class="field" style="margin-top:8px;">
             <label>マップ表示モード</label>
             <select id="color-mode">
@@ -225,6 +221,10 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
                 <span style="font-size:12px; color:var(--muted); font-weight:600;">⚙️ 玄人設定（電費・気温カスタマイズ）</span>
             </label>
             <div id="expert-panel" style="display:none; margin-top:8px; padding:10px; background:rgba(255,255,255,0.04); border-radius:8px; border:1px solid rgba(255,255,255,0.1);">
+                <label style="cursor:pointer; display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:none; letter-spacing:0;" title="普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（2026-12実測）">
+                    <input type="checkbox" id="ac-fresh" style="width:auto; margin:0;">
+                    🔌 普通充電直後に出発（表示より+2.5kWh）
+                </label>
                 <div style="font-size:10px; color:var(--muted); margin-bottom:8px; opacity:0.8;">速度別電費（空欄=速度依存自動計算）※20℃時の基準値。気温に応じて自動補正されます</div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
                     <div>
@@ -1967,7 +1967,7 @@ async function onCalculate() {
                 altCorrection: document.getElementById('alt-correction').checked,
                 preconTempThreshold: parseFloat(document.getElementById('precon-temp').value) || 15,
                 preconDest: document.getElementById('precon-dest').checked,
-                acFreshCharge: document.getElementById('ac-fresh').checked,
+                acFreshCharge: document.getElementById('expert-mode').checked && document.getElementById('ac-fresh').checked,
                 strategyMinKw: parseInt(document.querySelector('input[name="strategy-minkw"]:checked')?.value || '0'),
                 strategyBoost15: document.getElementById('strategy-boost15').checked,
                 strategyRest: document.getElementById('strategy-rest').checked,
@@ -3581,7 +3581,7 @@ function clearTimelineOverlay() {
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.31</span><span class="cl-date">2026-12-26</span>
         <ul class="cl-items">
-          <li>【「普通充電直後に出発」オプションを追加】普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（実測: 満充電後18km走っても100%のまま、その後は1%≒0.75kWhで通常どおり減少）。チェックすると出発時の電池残量に2.5kWhを加算</li>
+          <li>【「普通充電直後に出発」オプションを追加】普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（実測: 満充電後18km走っても100%のまま、その後は1%≒0.75kWhで通常どおり減少）。玄人設定の中にチェックを追加し、オンにすると出発時の電池残量に2.5kWhを加算（玄人設定オフ時は使わない）</li>
         </ul>
       </div>
       <div class="cl-ver">
