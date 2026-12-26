@@ -159,9 +159,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.30<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.31<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
-            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-22</span>
+            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-26</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
         </div>
         <div id="db-status" style="margin-top: 4px;"></div>
@@ -208,6 +208,10 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             <div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="target-arrival-soc-enabled" style="margin:0;width:14px;height:14px;">目標到着SOC (%)</label><input type="number" id="target-arrival-soc" value="5" min="0" max="80" style="opacity:0.4;pointer-events:none;" disabled></div>
             <div class="field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="strategy-rest" style="margin:0;width:14px;height:14px;" onchange="const i=document.getElementById('rest-interval');i.disabled=!this.checked;i.style.opacity=this.checked?'1':'0.4';i.style.pointerEvents=this.checked?'auto':'none';">X分おき休憩</label><input type="number" id="rest-interval" min="30" max="180" step="15" value="120" disabled style="opacity:0.4;pointer-events:none;"></div>
         </div>
+        <label style="cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); margin-top:6px;" title="普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（2026-12実測）">
+            <input type="checkbox" id="ac-fresh" style="width:auto; margin:0;">
+            🔌 普通充電直後に出発（表示より+2.5kWh）
+        </label>
         <div class="field" style="margin-top:8px;">
             <label>マップ表示モード</label>
             <select id="color-mode">
@@ -1168,6 +1172,8 @@ function calcQuickChgDuration(socBefore, km, totalKm, routeChargerList,
     return Math.max(5, t);
 }
 
+const AC_FRESH_HIDDEN_KWH = 2.5;
+
 // SOC表示非線形変換 (放電優先: 20%以下均一50%圧縮、リザーブ7.47kWh@0%)
 function actualEnergy(dispPct) {
     if (dispPct >= 20) return dispPct * 0.747;
@@ -1175,16 +1181,17 @@ function actualEnergy(dispPct) {
     return 7.47 + dispPct * 0.3735;
 }
 function displaySOC(kwhVal) {
-    if (kwhVal >= 14.94) return kwhVal / 0.747;
+    if (kwhVal >= 14.94) return Math.min(100, kwhVal / 0.747);
     if (kwhVal <= 7.47)  return 0;
     return (kwhVal - 7.47) / 0.3735;
 }
 
 // ★ 引数を1つのparamsオブジェクトに集約（エラー防止）
 async function runSimulation(segments, elevations, params, onProgress) {
-    const { batteryKwh, startSocPct, thresholdSocPct, tripDate, startHour, waypointIndexes, isUpboundLegs, allChargerWps, expertMode, cityEff, hwyEff, hwySpeed = 100, manualTemp, altCorrection, preconTempThreshold = 15, preconDest = false, strategyMinKw = 0, strategyBoost15 = false, strategyRest = false, restIntervalMin = 90, strategyQuickChg = false, routeChargerList = null, targetArrivalSocPct = thresholdSocPct, originName = '出発地', destName = '目的地', waypointNames = [] } = params;
+    const { batteryKwh, startSocPct, thresholdSocPct, tripDate, startHour, waypointIndexes, isUpboundLegs, allChargerWps, expertMode, cityEff, hwyEff, hwySpeed = 100, manualTemp, altCorrection, preconTempThreshold = 15, preconDest = false, strategyMinKw = 0, strategyBoost15 = false, strategyRest = false, restIntervalMin = 90, strategyQuickChg = false, routeChargerList = null, targetArrivalSocPct = thresholdSocPct, originName = '出発地', destName = '目的地', waypointNames = [], acFreshCharge = false } = params;
     const minKw = strategyMinKw;
-    let socKwh = actualEnergy(startSocPct), km = 0, time = 0;
+    // 普通充電直後は表示SOCの上に約2.5kWhの隠れ容量がある（2026-12-24 満充電後18km表示100%のまま・充電量も表示比+2.1〜3.2kWh）
+    let socKwh = actualEnergy(startSocPct) + (acFreshCharge ? AC_FRESH_HIDDEN_KWH : 0), km = 0, time = 0;
     const profile = [], stops = [], simLog = [], waypointPasses = [];
     simLog.push({ km: 0, name: originName, soc: startSocPct, action: 'depart' });
     let lastChargeKm = -999, lastWeatherKm = -999, curBaseTemp = 15, lastWeatherElev = 0;
@@ -1960,6 +1967,7 @@ async function onCalculate() {
                 altCorrection: document.getElementById('alt-correction').checked,
                 preconTempThreshold: parseFloat(document.getElementById('precon-temp').value) || 15,
                 preconDest: document.getElementById('precon-dest').checked,
+                acFreshCharge: document.getElementById('ac-fresh').checked,
                 strategyMinKw: parseInt(document.querySelector('input[name="strategy-minkw"]:checked')?.value || '0'),
                 strategyBoost15: document.getElementById('strategy-boost15').checked,
                 strategyRest: document.getElementById('strategy-rest').checked,
@@ -3315,7 +3323,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.30', PAD, y + 22);
+    ctx.fillText('v2.5.31', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3570,6 +3578,12 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.31</span><span class="cl-date">2026-12-26</span>
+        <ul class="cl-items">
+          <li>【「普通充電直後に出発」オプションを追加】普通充電で目標SOCまで充電した直後は、表示より約2.5kWh多く電池に入っていて、その分を使い切るまで表示が減らない（実測: 満充電後18km走っても100%のまま、その後は1%≒0.75kWhで通常どおり減少）。チェックすると出発時の電池残量に2.5kWhを加算</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.30</span><span class="cl-date">2026-12-22</span>
         <ul class="cl-items">
