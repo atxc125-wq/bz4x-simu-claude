@@ -159,9 +159,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.31<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.32<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
-            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-26</span>
+            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-29</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
         </div>
         <div id="db-status" style="margin-top: 4px;"></div>
@@ -1174,16 +1174,41 @@ function calcQuickChgDuration(socBefore, km, totalKm, routeChargerList,
 
 const AC_FRESH_HIDDEN_KWH = 2.5;
 
-// SOC表示非線形変換 (放電優先: 20%以下均一50%圧縮、リザーブ7.47kWh@0%)
+// SOC表示非線形変換（放電時。充電は線形）
+//  30%以上: 線形 0.747kWh/表示%
+//  20〜30%: 表示1%あたりの電力が 1.0倍(30%) → 0.75倍(20%) へなだらかに減る（2026-12-29 帰路110km/h巡航の実測:
+//           48→31%は3.3km/%、31→23%は2.7km/%と同速度でも減りが加速）
+//  20%未満: 0.5倍（0.3735kWh/表示%）。表示0%でも約8.4kWh残る
+// 定数は関数内に閉じる（スクリプト途中のエラーで初期化前参照にならないように）
+function _socModel() {
+    const per = 0.747, top = 30, bot = 20, ratioBot = 0.75, lowRatio = 0.5;
+    const slope = (1 - ratioBot) / (top - bot);                                   // 0.025
+    const U = top - bot;
+    const rampInt = d => { const u = d - bot; return ratioBot * (U - u) + slope / 2 * (U * U - u * u); };
+    const eTop = top * per;                                                        // 22.41
+    const eBot = eTop - per * rampInt(bot);                                        // ≈15.87
+    const eZero = eBot - bot * per * lowRatio;                                     // ≈8.40
+    return { per, top, bot, ratioBot, lowRatio, slope, U, rampInt, eTop, eBot, eZero };
+}
 function actualEnergy(dispPct) {
-    if (dispPct >= 20) return dispPct * 0.747;
-    if (dispPct <= 0)  return 7.47;
-    return 7.47 + dispPct * 0.3735;
+    const m = _socModel();
+    if (dispPct >= m.top) return dispPct * m.per;
+    if (dispPct >= m.bot) return m.eTop - m.per * m.rampInt(dispPct);
+    if (dispPct <= 0) return m.eZero;
+    return m.eZero + dispPct * m.per * m.lowRatio;
 }
 function displaySOC(kwhVal) {
-    if (kwhVal >= 14.94) return Math.min(100, kwhVal / 0.747);
-    if (kwhVal <= 7.47)  return 0;
-    return (kwhVal - 7.47) / 0.3735;
+    const m = _socModel();
+    if (kwhVal >= m.eTop) return Math.min(100, kwhVal / m.per);
+    if (kwhVal >= m.eBot) {
+        // rampInt(d) = k を u=d-20 について解く: (slope/2)u² + ratioBot·u + (k - C) = 0
+        const k = (m.eTop - kwhVal) / m.per;
+        const C = m.ratioBot * m.U + m.slope / 2 * m.U * m.U;
+        const a = m.slope / 2, b = m.ratioBot, c = k - C;
+        return m.bot + (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+    }
+    if (kwhVal <= m.eZero) return 0;
+    return (kwhVal - m.eZero) / (m.per * m.lowRatio);
 }
 
 // ★ 引数を1つのparamsオブジェクトに集約（エラー防止）
@@ -3323,7 +3348,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.31', PAD, y + 22);
+    ctx.fillText('v2.5.32', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3578,6 +3603,12 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.32</span><span class="cl-date">2026-12-29</span>
+        <ul class="cl-items">
+          <li>【低SOCの減り方をなだらかに】放電時の表示SOCを、20%で急に2倍速になる形から、30%→20%で少しずつ速くなる形に変更（表示1%あたりの電力: 30%以上0.747kWh → 20%で0.56kWh → 20%未満0.3735kWh）。表示0%時の残りは約8.4kWh。たんばら帰路（110km/h巡航、48%→19%）の実測で、到着19%をほぼ再現（旧モデルは約21%）。充電は従来どおり線形</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.31</span><span class="cl-date">2026-12-26</span>
         <ul class="cl-items">
