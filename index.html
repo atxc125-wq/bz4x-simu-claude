@@ -159,7 +159,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.33<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.34<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
             <span style="color:var(--muted); font-size:10px;">更新: 2026-12-30</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
@@ -243,7 +243,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
                         </div>
                     </div>
                     <div>
-                        <label style="font-size:10px; text-transform:none; letter-spacing:0; margin-bottom:2px;">高速 100km/h基準</label>
+                        <label style="font-size:10px; text-transform:none; letter-spacing:0; margin-bottom:2px;">高速 100km/h基準（メーター読み）</label>
                         <div style="display:flex; align-items:center; gap:3px;">
                             <input type="number" id="hwy-eff" step="0.1" min="3" max="15" placeholder="7.5">
                             <span style="font-size:10px; color:var(--muted); white-space:nowrap;">km/kWh</span>
@@ -251,7 +251,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
                     </div>
                 </div>
                 <div style="margin-bottom:8px; padding:7px 8px; background:rgba(147,197,253,0.07); border-radius:6px; border:1px solid rgba(147,197,253,0.15);">
-                    <label style="font-size:10px; text-transform:none; letter-spacing:0; margin-bottom:4px; display:block; color:var(--muted);">🚗 高速巡航速度（80km/h以上のセグメントに適用・時間・電費を自動補正）</label>
+                    <label style="font-size:10px; text-transform:none; letter-spacing:0; margin-bottom:4px; display:block; color:var(--muted);">🚗 高速のクルーズ設定速度（メーター読み。80km/h以上の区間に適用し、時間・電費は実車速で計算）</label>
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                         <select id="hwy-speed" style="padding:4px 8px; font-size:12px; background:var(--card-bg); color:var(--text); border:1px solid rgba(255,255,255,0.2); border-radius:6px;">
                             <option value="80">80</option>
@@ -265,7 +265,7 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
                             <option value="125">125</option>
                             <option value="130">130</option>
                         </select>
-                        <span style="font-size:10px; color:var(--muted);">km/h</span>
+                        <span style="font-size:10px; color:var(--muted);">km/h（実車速 約<span id="hwy-actual-display">95</span>km/h）</span>
                         <span style="font-size:10px; color:var(--muted);">→ 実効電費: <strong id="hwy-cruise-eff-display" style="color:#93c5fd;">7.5 km/kWh</strong></span>
                     </div>
                 </div>
@@ -816,10 +816,11 @@ function initApp() {
         const speed = parseInt(document.getElementById('hwy-speed').value) || 100;
         const hwyBase = parseFloat(document.getElementById('hwy-eff').value) || 7.5;
         // bZ4X空力定数: C_roll=172.5N (Cr=0.008, m=2200kg, g=9.81), C_aero=0.4454 (Cd=0.29, A=2.56m², ρ=1.2kg/m³)
-        const vRef = 100/3.6, v = speed/3.6, cR = 172.5, cA = 0.4454;
+        const vRef = 100/METER_OVER_ACTUAL/3.6, v = speed/METER_OVER_ACTUAL/3.6, cR = 172.5, cA = 0.4454;
         const ratio = (cR + cA*vRef*vRef) / (cR + cA*v*v);
         const eff = (hwyBase * ratio).toFixed(1);
         document.getElementById('hwy-cruise-eff-display').textContent = eff + ' km/kWh';
+        document.getElementById('hwy-actual-display').textContent = Math.round(speed / METER_OVER_ACTUAL);
     }
     document.getElementById('hwy-speed').addEventListener('change', updateHwySpeedDisplay);
     document.getElementById('hwy-eff').addEventListener('input', updateHwySpeedDisplay);
@@ -1221,6 +1222,9 @@ function displaySOC(kwhVal) {
     return (kwhVal - m.eZero) / (m.per * m.lowRatio);
 }
 
+// メーター読み → 実車速の換算（2026-12-29 実測: 110km/h設定で実車速 約103〜104km/h）
+const METER_OVER_ACTUAL = 1.055;
+
 // 経由地の種類を名前から推定: 'rest'=短い休憩（車内は暖かいまま） / 'stay'=滞在（冷えてから出発）
 function classifyStop(name) {
     const n = String(name || '');
@@ -1247,8 +1251,11 @@ async function runSimulation(segments, elevations, params, onProgress) {
     const totalKm = segments.reduce((sum, s) => sum + s.distKm, 0);
     const hwyKm   = segments.reduce((sum, s) => s.roadName ? sum + s.distKm : sum, 0);
     // 巡航速度の空力電費補正比（bZ4X: C_roll=172.5N, C_aero=0.4454kg/m）
-    const _vRef = 100/3.6, _cR = 172.5, _cA = 0.4454;
-    const cruiseEffRatio = (_cR + _cA*_vRef*_vRef) / (_cR + _cA*(hwySpeed/3.6)*(hwySpeed/3.6));
+    // hwySpeed はクルーズ設定速度（メーター読み）。計算はすべて実車速で行う（Googleの区間速度も実車速）
+    // 高速の基準電費もメーター100km/h時の値として扱う
+    const hwyActualKmh = hwySpeed / METER_OVER_ACTUAL, refActualKmh = 100 / METER_OVER_ACTUAL;
+    const _vRef = refActualKmh/3.6, _cR = 172.5, _cA = 0.4454;
+    const cruiseEffRatio = (_cR + _cA*_vRef*_vRef) / (_cR + _cA*(hwyActualKmh/3.6)*(hwyActualKmh/3.6));
     let lastProgressKm = -50;
     // ── 冬の暖房2段モデル（2026-12 実測: 12/22・12/26・12/29） ──
     //  暖まった後: (20-T)×0.07kW（READY停車・氷点下で約1.4kW）
@@ -1387,9 +1394,9 @@ async function runSimulation(segments, elevations, params, onProgress) {
         const nextElev = elevations[Math.min(elevations.length-1, Math.floor(nextProgress * elevations.length))] || currentElev;
         const elevEnergy = ((nextElev - currentElev) * 2200 * 9.8) / 3.6e6;
 
-        // 巡航速度オーバーライド: 80km/h以上のセグメントはhwySpeedで走行
+        // 巡航速度オーバーライド: 80km/h以上のセグメントはクルーズ設定速度（実車速換算）で走行
         const isHwySegment = s.speed >= 80;
-        const effSpeed = isHwySegment ? hwySpeed : s.speed;
+        const effSpeed = isHwySegment ? hwyActualKmh : s.speed;
         // 気温による走行効率補正（実測ベース）: 20℃を基準、0℃で街乗り8・高速5.5km/kWh相当まで低下。線形補間、20℃超は変化なし
         const useExpertEff = expertMode && cityEff && hwyEff;
         const cityRef20 = useExpertEff ? cityEff : 9.5;
@@ -1399,7 +1406,7 @@ async function runSimulation(segments, elevations, params, onProgress) {
         const cityEffAtTemp = cityRef20 * (cityRatio0C + (1 - cityRatio0C) * tempFactor);
         const hwyEffAtTemp = hwyRef20 * (hwyRatio0C + (1 - hwyRatio0C) * tempFactor);
         // city 40km/h → hwy effSpeed の一次補間
-        const t = Math.max(0, Math.min(1, (effSpeed - 40) / 60));
+        const t = Math.max(0, Math.min(1, (effSpeed - 40) / (refActualKmh - 40)));
         let baseEff = cityEffAtTemp + (hwyEffAtTemp - cityEffAtTemp) * t;
         if (roofCarrier) { const _v2 = (effSpeed / 3.6) ** 2; baseEff *= (_cR + _cA * _v2) / (_cR + CARRIER_AERO * _cA * _v2); }
         baseEff = Math.max(3.0, baseEff);
@@ -3266,7 +3273,7 @@ function downloadSimResult() {
     ctx.fillText('bZ4X EV トリップシミュレーター', PAD + 16, y + 14);
     ctx.fillStyle = CYAN;
     ctx.textAlign = 'right';
-    ctx.fillText(`巡航 ${hwSpeed} km/h`, W - PAD - 14, y + 14);
+    ctx.fillText(`クルーズ設定 ${hwSpeed} km/h`, W - PAD - 14, y + 14);
     ctx.textAlign = 'left';
 
     // route — big
@@ -3393,7 +3400,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.33', PAD, y + 22);
+    ctx.fillText('v2.5.34', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3648,6 +3655,12 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.34</span><span class="cl-date">2026-12-30</span>
+        <ul class="cl-items">
+          <li>【高速巡航速度をクルーズ設定速度（メーター読み）に変更】設定値÷1.055を実車速として所要時間・電費を計算（実測: 110km/h設定で実車速 約103〜104km/h）。高速の基準電費もメーター100km/h時の値として扱うため、同じ設定値での電費はほぼ変わらず、高速区間の所要時間が約5%長くなる</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.33</span><span class="cl-date">2026-12-30</span>
         <ul class="cl-items">
