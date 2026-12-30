@@ -159,9 +159,9 @@ input:focus, select:focus { outline: none; border-color: var(--accent2); }
             BZ4X Trip Optimizer
         </h2>
         <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
-            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.34<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
+            <span onclick="document.getElementById('cl-overlay').classList.add('open')" style="background:rgba(59,130,246,0.15); color:#93c5fd; border:1px solid rgba(59,130,246,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="更新履歴">v2.5.35<span style="font-weight:400; opacity:0.7;">詳細タップ</span></span>
             <span onclick="document.getElementById('help-overlay').classList.add('open')" style="background:rgba(16,185,129,0.15); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); border-radius:4px; font-size:10px; font-weight:bold; padding:2px 7px; letter-spacing:0.05em; cursor:pointer;" title="使い方">📖 使い方 <span style="font-weight:400; opacity:0.7;">タップ</span></span>
-            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-30</span>
+            <span style="color:var(--muted); font-size:10px;">更新: 2026-12-31</span>
             <button id="theme-toggle" onclick="setTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light')" style="background:none; border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:13px; cursor:pointer; line-height:1.4;" title="ライト/ダークモード切替">🌙</button>
         </div>
         <div id="db-status" style="margin-top: 4px;"></div>
@@ -1265,6 +1265,14 @@ async function runSimulation(segments, elevations, params, onProgress) {
     const HEAT_KW_PER_C = 0.07, COLD_KWH_PER_C = 0.15, COLD_BASE_T = 15, COLD_TAU = 15, STAY_COLD_FACTOR = 0.5;
     const REGEN_EFF = 0.6;      // 下りで走行抵抗を上回った位置エネルギーのうち回生で戻る割合（たんばら下り実測40〜70%）
     const CARRIER_AERO = 1.08;  // ルーフキャリア（ベースのみ）: 空気抵抗係数+8%
+    // 充電は「表示SOC」にそのまま加算される（実測: 6%+13.4kWh→24%、19→39%と39→59%が同条件で同じ+20%）
+    //  低SOCでは放電側と1%あたりの電力が違うため、その差を chargeGapKwh に記録し総合電費から除く
+    let chargeGapKwh = 0;
+    const applyCharge = (kwhBefore, dispBefore, dispAfter) => {
+        const kwhAfter = actualEnergy(dispAfter);
+        chargeGapKwh += (dispAfter - dispBefore) / 100 * batteryKwh - (kwhAfter - kwhBefore);
+        return kwhAfter;
+    };
     let coldPending = true, coldFactor = preconDepart ? 0 : 1, coldE = 0, coldT0 = 0;
 
     let currentLegIdx = 0;
@@ -1318,14 +1326,14 @@ async function runSimulation(segments, elevations, params, onProgress) {
             if (hit && (km - lastChargeKm) > 5) {
                 const chgKey = hit.key || `${hit.lat.toFixed(4)},${hit.lng.toFixed(4)}`;
                 const defaultDur = (strategyBoost15 && parseInt(hit.powerKw) >= 150) ? 15 : 30;
-                const socBefore0 = (socKwh / batteryKwh) * 100;
+                const socBefore0 = displaySOC(socKwh);
                 const chargerInfo0 = { name: hit.name, lat: hit.lat, lng: hit.lng, powerKw: hit.powerKw, type: hit.type || 'emp' };
                 const rampInfo0 = { temp: lastLocalTemp, preconditioned: lastLocalTemp <= preconTempThreshold && parseInt(hit.powerKw) >= 90 };
                 const quickDur = (strategyQuickChg && routeChargerList)
                     ? Math.max(5, calcQuickChgDuration(socBefore0, km, totalKm, routeChargerList, thresholdSocPct, batteryKwh, totalDrivingKwh, totalDrivingKm, chargerInfo0, rampInfo0))
                     : defaultDur;
                 const duration = userCustomDurations[chgKey] || Math.min(defaultDur, quickDur);
-                const socBefore = (socKwh / batteryKwh) * 100;
+                const socBefore = displaySOC(socKwh);
 
                 const chargerInfo = { name: (hit.isSOS ? `🆘 ` : '') + hit.name, lat: hit.lat, lng: hit.lng, powerKw: hit.powerKw, type: hit.type || 'emp' };
                 const socAfter = calculateCharging(socBefore, duration, chargerInfo, rampInfo0);
@@ -1334,17 +1342,17 @@ async function runSimulation(segments, elevations, params, onProgress) {
                     const tempSoc = calculateCharging(socBefore, t, chargerInfo, rampInfo0);
                     if(t%5===0 || t===duration) {
                         const avgKw = ((tempSoc - (t<=5?socBefore:calculateCharging(socBefore,t-5,chargerInfo,rampInfo0))) / 100) * batteryKwh * 60 / Math.min(t,5);
-                        profile.push({ km, time: time + t, soc: displaySOC((tempSoc / 100) * batteryKwh), speed: 0, elev: currentElev, chargingKw: avgKw });
+                        profile.push({ km, time: time + t, soc: tempSoc, speed: 0, elev: currentElev, chargingKw: avgKw });
                     }
                 }
                 const _kwhAdded = (socAfter - socBefore) / 100 * batteryKwh;
                 const _dispBefore = displaySOC(socKwh);
-                const _dispAfter = displaySOC((socAfter / 100) * batteryKwh);
+                const _dispAfter = socAfter;
                 stops.push({ charger: chargerInfo, socBefore: _dispBefore, socAfter: _dispAfter, kwhAdded: _kwhAdded, duration, time, km, isUpbound: isUpboundLegs[currentLegIdx-1], detectedRoad: hit.type === 'sa_pa' ? (currentRoadName || '不明') : null });
                 simLog.push({ km: Math.round(km), name: hit.name, kw: parseInt(hit.powerKw), socBefore: Math.round(_dispBefore), socAfter: Math.round(_dispAfter), duration, action: 'stop', trigger: hit.isSOS ? '緊急' : '先手' });
                 time += duration;
                 lastChargeTime = time;
-                socKwh = (socAfter / 100) * batteryKwh;
+                socKwh = applyCharge(socKwh, socBefore, socAfter);
                 lastChargeKm = km;
                 coldPending = true; coldFactor = 0; // 充電中は暖房・電池温調が系統電力で回る
             }
@@ -1521,7 +1529,7 @@ async function runSimulation(segments, elevations, params, onProgress) {
                         const _isPrecon = localTemp <= preconTempThreshold && parseInt(saPa.powerKw) >= 90;
                         const _rampInfo = { temp: localTemp, preconditioned: _isPrecon };
                         const _quickDur = (!needRestStop && strategyQuickChg && routeChargerList && !userCustomDurations[chgKey])
-                            ? calcQuickChgDuration((socKwh / batteryKwh) * 100, km, totalKm, routeChargerList,
+                            ? calcQuickChgDuration(displaySOC(socKwh), km, totalKm, routeChargerList,
                                 thresholdSocPct, batteryKwh, totalDrivingKwh, totalDrivingKm,
                                 { powerKw: saPa.powerKw, name: saPa.name, lat: saPa.lat, lng: saPa.lng, type: 'sa_pa' }, _rampInfo)
                             : -1;
@@ -1545,24 +1553,24 @@ async function runSimulation(segments, elevations, params, onProgress) {
                                     profile[j].precon = true;
                                 }
                             }
-                            const socBefore = (socKwh / batteryKwh) * 100;
+                            const socBefore = displaySOC(socKwh);
                             const chargerInfo = { name: saPa.name, lat: saPa.lat, lng: saPa.lng, powerKw: saPa.powerKw, type: 'sa_pa' };
                             const socAfter = calculateCharging(socBefore, duration, chargerInfo, _rampInfo);
                             for (let t = 1; t <= duration; t++) {
                                 const tempSoc = calculateCharging(socBefore, t, chargerInfo, _rampInfo);
                                 if (t % 5 === 0 || t === duration) {
                                     const avgKw = ((tempSoc - (t<=5?socBefore:calculateCharging(socBefore,t-5,chargerInfo,_rampInfo))) / 100) * batteryKwh * 60 / Math.min(t,5);
-                                    profile.push({ km, time: time + t, soc: displaySOC((tempSoc / 100) * batteryKwh), speed: 0, elev: currentElev, chargingKw: avgKw });
+                                    profile.push({ km, time: time + t, soc: tempSoc, speed: 0, elev: currentElev, chargingKw: avgKw });
                                 }
                             }
                             const _kwhAdded2 = (socAfter - socBefore) / 100 * batteryKwh;
                             const _dispBefore2 = displaySOC(socKwh);
-                            const _dispAfter2 = displaySOC((socAfter / 100) * batteryKwh);
+                            const _dispAfter2 = socAfter;
                             stops.push({ charger: chargerInfo, socBefore: _dispBefore2, socAfter: _dispAfter2, kwhAdded: _kwhAdded2, duration, time, km, isUpbound: currentTripIsUpbound, detectedRoad: currentRoadName || '不明' });
                             simLog.push({ km: Math.round(km), name: saPa.name, kw: parseInt(saPa.powerKw), socBefore: Math.round(_dispBefore2), socAfter: Math.round(_dispAfter2), duration, action: 'stop', trigger: _logTrigger });
                             time += duration;
                             lastChargeTime = time;
-                            socKwh = (socAfter / 100) * batteryKwh;
+                            socKwh = applyCharge(socKwh, socBefore, socAfter);
                             lastChargeKm = km;
                         }
                     }
@@ -1606,7 +1614,7 @@ async function runSimulation(segments, elevations, params, onProgress) {
                             const _isPrecon3 = localTemp <= preconTempThreshold && parseInt(emergencySaPa.powerKw) >= 90;
                             const _rampInfo3 = { temp: localTemp, preconditioned: _isPrecon3 };
                             const _quickDur3 = (!needRestStop && strategyQuickChg && routeChargerList && !userCustomDurations[chgKey])
-                                ? calcQuickChgDuration((socKwh / batteryKwh) * 100, km, totalKm, routeChargerList,
+                                ? calcQuickChgDuration(displaySOC(socKwh), km, totalKm, routeChargerList,
                                     thresholdSocPct, batteryKwh, totalDrivingKwh, totalDrivingKm,
                                     { powerKw: emergencySaPa.powerKw, name: emergencySaPa.name, lat: emergencySaPa.lat, lng: emergencySaPa.lng, type: 'sa_pa' }, _rampInfo3)
                                 : -1;
@@ -1630,22 +1638,22 @@ async function runSimulation(segments, elevations, params, onProgress) {
                                         profile[j].precon = true;
                                     }
                                 }
-                                const socBefore = (socKwh / batteryKwh) * 100;
+                                const socBefore = displaySOC(socKwh);
                                 const chargerInfo = { name: emergencySaPa.name, lat: emergencySaPa.lat, lng: emergencySaPa.lng, powerKw: emergencySaPa.powerKw, type: 'sa_pa' };
                                 const socAfter = calculateCharging(socBefore, duration, chargerInfo, _rampInfo3);
                                 for (let t = 1; t <= duration; t++) {
                                     const tempSoc = calculateCharging(socBefore, t, chargerInfo, _rampInfo3);
                                     if (t % 5 === 0 || t === duration) {
                                         const avgKw = ((tempSoc - (t<=5?socBefore:calculateCharging(socBefore,t-5,chargerInfo,_rampInfo3))) / 100) * batteryKwh * 60 / Math.min(t,5);
-                                        profile.push({ km, time: time + t, soc: displaySOC((tempSoc / 100) * batteryKwh), speed: 0, elev: currentElev, chargingKw: avgKw });
+                                        profile.push({ km, time: time + t, soc: tempSoc, speed: 0, elev: currentElev, chargingKw: avgKw });
                                     }
                                 }
                                 const _kwhAdded3 = (socAfter - socBefore) / 100 * batteryKwh;
                                 const _dispBefore3 = displaySOC(socKwh);
-                                const _dispAfter3 = displaySOC((socAfter / 100) * batteryKwh);
+                                const _dispAfter3 = socAfter;
                                 stops.push({ charger: chargerInfo, socBefore: _dispBefore3, socAfter: _dispAfter3, kwhAdded: _kwhAdded3, duration, time, km, isUpbound: currentTripIsUpbound, detectedRoad: currentRoadName || '不明' });
                                 simLog.push({ km: Math.round(km), name: emergencySaPa.name, kw: parseInt(emergencySaPa.powerKw), socBefore: Math.round(_dispBefore3), socAfter: Math.round(_dispAfter3), duration, action: 'stop', trigger: '緊急' });
-                                time += duration; lastChargeTime = time; socKwh = (socAfter / 100) * batteryKwh; lastChargeKm = km;
+                                time += duration; lastChargeTime = time; socKwh = applyCharge(socKwh, socBefore, socAfter); lastChargeKm = km;
                             }
                         }
                     }
@@ -1704,7 +1712,7 @@ async function runSimulation(segments, elevations, params, onProgress) {
     const avgTemp = tempCount > 0 ? tempSum / tempCount : 15;
     const _arrivalSoc = isDead ? 0 : Math.round(displaySOC(socKwh));
     simLog.push({ km: Math.round(totalKm), name: destName, soc: _arrivalSoc, action: isDead ? 'dead' : 'arrive' });
-    return { profile, stops, simLog, waypointPasses, waypointNames, startHour, arrivalSoc: isDead ? 0 : displaySOC(socKwh), eta: time, isDead, deadKm: km, deadLocation, warningLocation, warningKm, avgTemp, totalKm, hwyKm, startSocPct };
+    return { profile, stops, simLog, waypointPasses, waypointNames, startHour, arrivalSoc: isDead ? 0 : displaySOC(socKwh), eta: time, isDead, deadKm: km, deadLocation, warningLocation, warningKm, avgTemp, totalKm, hwyKm, startSocPct, chargeGapKwh };
 }
 
 function showLoading(msg, sub) {
@@ -2243,7 +2251,7 @@ function renderUI() {
         document.getElementById('r-charge').textContent =
             chargeMins > 0 ? (chH > 0 ? `充電 ${chH}h${chM}m` : `充電 ${chM}分`) : '';
         const chargedKwh = currentSim.stops.reduce((s, st) => s + (st.kwhAdded ?? (st.socAfter - st.socBefore) / 100 * 74.69), 0);
-        const consumedKwh = actualEnergy(currentSim.startSocPct || 100) + chargedKwh - actualEnergy(currentSim.isDead ? 0 : currentSim.arrivalSoc);
+        const consumedKwh = actualEnergy(currentSim.startSocPct || 100) + chargedKwh - (currentSim.chargeGapKwh || 0) - actualEnergy(currentSim.isDead ? 0 : currentSim.arrivalSoc);
         const eff = consumedKwh > 0.1 ? currentSim.totalKm / consumedKwh : 0;
         document.getElementById('r-eff').innerHTML = eff > 0 ? eff.toFixed(1) + u('km/kWh') : '--';
     }
@@ -3400,7 +3408,7 @@ function downloadSimResult() {
     ctx.fillStyle = MUTED;
     ctx.font = `9px ${FONT}`;
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText('v2.5.34', PAD, y + 22);
+    ctx.fillText('v2.5.35', PAD, y + 22);
     ctx.textAlign = 'right';
     ctx.fillText(ts, W - PAD, y + 22);
     ctx.textAlign = 'left';
@@ -3655,6 +3663,12 @@ function clearTimelineOverlay() {
       <button id="cl-close" onclick="document.getElementById('cl-overlay').classList.remove('open')">✕</button>
     </div>
     <div id="cl-body">
+      <div class="cl-ver">
+        <span class="cl-vtag">v2.5.35</span><span class="cl-date">2026-12-31</span>
+        <ul class="cl-items">
+          <li>【低SOCからの充電後SOCを修正】30%未満から充電すると充電後のSOCが高く出すぎていた問題を修正（6%から約13kWh充電で約33%→約24%。実測は6%から13.4kWhで24%）。充電は表示SOCに加算する計算に変更。30%以上からの充電は変化なし</li>
+        </ul>
+      </div>
       <div class="cl-ver">
         <span class="cl-vtag">v2.5.34</span><span class="cl-date">2026-12-30</span>
         <ul class="cl-items">
